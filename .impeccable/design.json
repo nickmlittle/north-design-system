@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T13:56:16+00:00",
+  "title": "Design System: North",
+  "extensions": {
+    "colorMeta": {
+      "pale-pebble": {
+        "displayName": "Pale pebble",
+        "canonical": "#efeeeb",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0015 91.4)",
+          "oklch(27% 0.0027 91.4)",
+          "oklch(39% 0.0037 91.4)",
+          "oklch(51% 0.0041 91.4)",
+          "oklch(63% 0.0041 91.4)",
+          "oklch(75% 0.0037 91.4)",
+          "oklch(87% 0.0025 91.4)",
+          "oklch(95% 0.0012 91.4)"
+        ]
+      },
+      "paper": {
+        "displayName": "Paper",
+        "canonical": "#fdfdfa",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0014 106.5)",
+          "oklch(27% 0.0026 106.5)",
+          "oklch(39% 0.0036 106.5)",
+          "oklch(51% 0.0039 106.5)",
+          "oklch(63% 0.0039 106.5)",
+          "oklch(75% 0.0036 106.5)",
+          "oklch(87% 0.0024 106.5)",
+          "oklch(95% 0.0012 106.5)"
+        ]
+      },
+      "linen": {
+        "displayName": "Linen",
+        "canonical": "#e7e5de",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0034 93.6)",
+          "oklch(27% 0.0063 93.6)",
+          "oklch(39% 0.0087 93.6)",
+          "oklch(51% 0.0096 93.6)",
+          "oklch(63% 0.0096 93.6)",
+          "oklch(75% 0.0087 93.6)",
+          "oklch(87% 0.0058 93.6)",
+          "oklch(95% 0.0029 93.6)"
+        ]
+      },
+      "lichen": {
+        "displayName": "Lichen",
+        "canonical": "#d0d0c7",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0043 106.7)",
+          "oklch(27% 0.0080 106.7)",
+          "oklch(39% 0.0110 106.7)",
+          "oklch(51% 0.0122 106.7)",
+          "oklch(63% 0.0122 106.7)",
+          "oklch(75% 0.0110 106.7)",
+          "oklch(87% 0.0073 106.7)",
+          "oklch(95% 0.0037 106.7)"
+        ]
+      },
+      "pebble": {
+        "displayName": "Pebble",
+        "canonical": "#808179",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0042 112.5)",
+          "oklch(27% 0.0078 112.5)",
+          "oklch(39% 0.0107 112.5)",
+          "oklch(51% 0.0119 112.5)",
+          "oklch(63% 0.0119 112.5)",
+          "oklch(75% 0.0107 112.5)",
+          "oklch(87% 0.0072 112.5)",
+          "oklch(95% 0.0036 112.5)"
+        ]
+      },
+      "moss": {
+        "displayName": "Moss",
+        "canonical": "#61655b",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0057 124.8)",
+          "oklch(27% 0.0106 124.8)",
+          "oklch(39% 0.0147 124.8)",
+          "oklch(51% 0.0163 124.8)",
+          "oklch(63% 0.0163 124.8)",
+          "oklch(75% 0.0147 124.8)",
+          "oklch(87% 0.0098 124.8)",
+          "oklch(95% 0.0049 124.8)"
+        ]
+      },
+      "ink": {
+        "displayName": "Ink",
+        "canonical": "#1f241f",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0041 145.2)",
+          "oklch(27% 0.0076 145.2)",
+          "oklch(39% 0.0106 145.2)",
+          "oklch(51% 0.0118 145.2)",
+          "oklch(63% 0.0118 145.2)",
+          "oklch(75% 0.0106 145.2)",
+          "oklch(87% 0.0071 145.2)",
+          "oklch(95% 0.0035 145.2)"
+        ]
+      },
+      "oak": {
+        "displayName": "Oak",
+        "canonical": "#7e5b3b",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0228 62.9)",
+          "oklch(27% 0.0424 62.9)",
+          "oklch(39% 0.0588 62.9)",
+          "oklch(51% 0.0653 62.9)",
+          "oklch(63% 0.0653 62.9)",
+          "oklch(75% 0.0588 62.9)",
+          "oklch(87% 0.0392 62.9)",
+          "oklch(95% 0.0196 62.9)"
+        ]
+      },
+      "hedgerow": {
+        "displayName": "Hedgerow",
+        "canonical": "#1c3929",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0160 158.2)",
+          "oklch(27% 0.0297 158.2)",
+          "oklch(39% 0.0412 158.2)",
+          "oklch(51% 0.0457 158.2)",
+          "oklch(63% 0.0457 158.2)",
+          "oklch(75% 0.0412 158.2)",
+          "oklch(87% 0.0274 158.2)",
+          "oklch(95% 0.0137 158.2)"
+        ]
+      },
+      "hedgerow-raised": {
+        "displayName": "Hedgerow raised",
+        "canonical": "#304c3c",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0153 158.5)",
+          "oklch(27% 0.0283 158.5)",
+          "oklch(39% 0.0392 158.5)",
+          "oklch(51% 0.0436 158.5)",
+          "oklch(63% 0.0436 158.5)",
+          "oklch(75% 0.0392 158.5)",
+          "oklch(87% 0.0262 158.5)",
+          "oklch(95% 0.0131 158.5)"
+        ]
+      },
+      "hedgerow-muted": {
+        "displayName": "Hedgerow muted",
+        "canonical": "#b4c2b6",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0079 149.6)",
+          "oklch(27% 0.0147 149.6)",
+          "oklch(39% 0.0204 149.6)",
+          "oklch(51% 0.0227 149.6)",
+          "oklch(63% 0.0227 149.6)",
+          "oklch(75% 0.0204 149.6)",
+          "oklch(87% 0.0136 149.6)",
+          "oklch(95% 0.0068 149.6)"
+        ]
+      },
+      "fern": {
+        "displayName": "Fern",
+        "canonical": "#376441",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0265 149.8)",
+          "oklch(27% 0.0492 149.8)",
+          "oklch(39% 0.0681 149.8)",
+          "oklch(51% 0.0757 149.8)",
+          "oklch(63% 0.0757 149.8)",
+          "oklch(75% 0.0681 149.8)",
+          "oklch(87% 0.0454 149.8)",
+          "oklch(95% 0.0227 149.8)"
+        ]
+      },
+      "ochre": {
+        "displayName": "Ochre",
+        "canonical": "#84652b",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0298 80.6)",
+          "oklch(27% 0.0553 80.6)",
+          "oklch(39% 0.0766 80.6)",
+          "oklch(51% 0.0851 80.6)",
+          "oklch(63% 0.0851 80.6)",
+          "oklch(75% 0.0766 80.6)",
+          "oklch(87% 0.0510 80.6)",
+          "oklch(95% 0.0255 80.6)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "pop",
+        "value": "0 8px 24px #12241c30",
+        "purpose": "Floating menu or transient feedback"
+      },
+      {
+        "name": "dialog",
+        "value": "0 16px 60px #12241c30",
+        "purpose": "Centred sheet"
+      },
+      {
+        "name": "control",
+        "value": "0 1px 3px #28382a24",
+        "purpose": "Selected segment"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sidebar",
+        "value": "768px"
+      },
+      {
+        "name": "supporting-panel",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a step.",
+      "html": "<button class=\"ds-control\">Confirm</button>",
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#1f241f;color:#fdfdfa}.ds-control:hover{background:color-mix(in srgb,#1f241f 85%,#fdfdfa)}.ds-control:disabled{background:#e7e5de;color:#61655b;cursor:default}"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A secondary action with a visible edge.",
+      "html": "<button class=\"ds-control\">Reset</button>",
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#fdfdfa;color:#1f241f;border-color:#808179}.ds-control:hover{background:#efeeeb}"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A low-emphasis action or exit.",
+      "html": "<button class=\"ds-control\">Cancel</button>",
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{padding-inline:8px;background:transparent;color:#1f241f}.ds-control:hover{text-decoration:underline;text-underline-offset:3px}.ds-control:focus-visible{outline-offset:0}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A visible label above a Paper field.",
+      "html": "<label class=\"ds-field\">Label<input class=\"ds-control\" value=\"Workshop supplies\"></label>",
+      "css": ".ds-field{display:grid;gap:4px;color:#1f241f;font:600 16px/24px Onest,system-ui,sans-serif}.ds-control{box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #808179;border-radius:6px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-control[aria-invalid=true]{border:2px solid #84652b}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}"
+    },
+    {
+      "name": "Tracker",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "An aligned name and figure, a track and a supporting line.",
+      "html": "<div class=\"ds-tracker\"><strong>Workshop supplies</strong><strong>£82.00 left</strong><span class=\"ds-track\" role=\"img\" aria-label=\"Progress 32%, reference marker 48%\"></span><small>£38.00 of £120.00 used</small></div>",
+      "css": ".ds-tracker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:12px 16px;border:1px solid #d0d0c7;border-radius:8px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-tracker strong{font-weight:600}.ds-track,.ds-tracker small{grid-column:1/-1}.ds-tracker small{color:#61655b;font-size:13px}.ds-track{position:relative;height:4px;border-radius:2px;background:#e7e5de}.ds-track:before{content:\"\";position:absolute;inset:0 68% 0 0;background:#7e5b3b;border-radius:2px}.ds-track:after{content:\"\";position:absolute;top:-3px;left:48%;width:2px;height:10px;border-radius:2px;background:#1f241f}"
+    },
+    {
+      "name": "Navigation selection",
+      "kind": "nav",
+      "refersTo": "nav-item-selected",
+      "description": "The selected destination in the dark navigation region.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-control\" href=\"#patterns\" aria-current=\"location\">Patterns</a><a class=\"ds-control\" href=\"#controls\">Controls</a></nav>",
+      "css": ".ds-nav{display:grid;gap:4px;padding:12px;background:#1c3929;font:600 16px/24px Onest,system-ui,sans-serif}.ds-control{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;color:#b4c2b6;text-decoration:none}.ds-control:hover,.ds-control:active,.ds-control[aria-current]{background:#304c3c;color:#fdfdfa}.ds-control[aria-current]{font-weight:700}.ds-control:focus-visible{outline:2px solid #fdfdfa;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Light Walls, Painted Joinery",
+    "overview": "North pairs plaster-pale walls and paper surfaces with warm stone edges and a single deep bottle-green navigation region. The result feels like a calm, well-made room. Typography, alignment and visible gaps give the content its structure.\n\nThe portable system follows North’s committed visual foundation. A phone presents the same content in a single column, and a wider screen can place related content beside it.",
+    "keyCharacteristics": [
+      "Onest throughout, with three text weights.",
+      "Hedgerow for navigation and Ink for actions.",
+      "Fine warm borders, tailored corners and restrained shadows.",
+      "Words and icons alongside assessment colour."
+    ],
+    "rules": [
+      {
+        "name": "The One Joinery Rule",
+        "body": "Reserve Hedgerow for the navigation region. Use Ink for actions on light surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Assessment Colour Rule",
+        "body": "Use Fern and Ochre alongside an icon and words for a section’s assessment. Keep individual figures and item states in Ink. Field errors use an Ochre border and icon with Ink guidance.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures Rule",
+        "body": "Use lining figures. Add tabular figures for aligned columns and values that change in place. Set numeric variants after any CSS font shorthand.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use one Ink primary action per step.",
+      "Do pair status with words and an icon.",
+      "Do write dates in full, such as “9 November”.",
+      "Do check the layout at 375 × 812 and 1440 × 900."
+    ],
+    "donts": [
+      "Reserve shadows for floating surfaces and the selected segment.",
+      "Reserve pill shapes for count badges.",
+      "Start with the heading itself and put any supporting text underneath."
+    ]
+  }
+}
