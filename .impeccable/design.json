@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T13:56:16+00:00",
+  "generatedAt": "2026-12-24T12:37:36+00:00",
   "title": "Design System: North",
   "extensions": {
     "colorMeta": {
@@ -198,13 +198,103 @@
           "oklch(87% 0.0510 80.6)",
           "oklch(95% 0.0255 80.6)"
         ]
+      },
+      "warning": {
+        "displayName": "Warning",
+        "canonical": "#8a5a14",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0356 70.4)",
+          "oklch(27% 0.0661 70.4)",
+          "oklch(39% 0.0916 70.4)",
+          "oklch(51% 0.1018 70.4)",
+          "oklch(63% 0.1018 70.4)",
+          "oklch(75% 0.0916 70.4)",
+          "oklch(87% 0.0610 70.4)",
+          "oklch(95% 0.0305 70.4)"
+        ]
+      },
+      "warning-surface": {
+        "displayName": "Warning surface",
+        "canonical": "#fff3db",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0119 84.6)",
+          "oklch(27% 0.0221 84.6)",
+          "oklch(39% 0.0306 84.6)",
+          "oklch(51% 0.0340 84.6)",
+          "oklch(63% 0.0340 84.6)",
+          "oklch(75% 0.0306 84.6)",
+          "oklch(87% 0.0204 84.6)",
+          "oklch(95% 0.0102 84.6)"
+        ]
+      },
+      "critical": {
+        "displayName": "Critical",
+        "canonical": "#a54232",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0471 31.4)",
+          "oklch(27% 0.0874 31.4)",
+          "oklch(39% 0.1211 31.4)",
+          "oklch(51% 0.1345 31.4)",
+          "oklch(63% 0.1345 31.4)",
+          "oklch(75% 0.1211 31.4)",
+          "oklch(87% 0.0806 31.4)",
+          "oklch(95% 0.0403 31.4)"
+        ]
+      },
+      "critical-surface": {
+        "displayName": "Critical surface",
+        "canonical": "#fbf0ed",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0044 35.7)",
+          "oklch(27% 0.0082 35.7)",
+          "oklch(39% 0.0113 35.7)",
+          "oklch(51% 0.0126 35.7)",
+          "oklch(63% 0.0126 35.7)",
+          "oklch(75% 0.0113 35.7)",
+          "oklch(87% 0.0075 35.7)",
+          "oklch(95% 0.0038 35.7)"
+        ]
+      },
+      "placeholder": {
+        "displayName": "Placeholder",
+        "canonical": "#f5f7f2",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0024 124.4)",
+          "oklch(27% 0.0045 124.4)",
+          "oklch(39% 0.0062 124.4)",
+          "oklch(51% 0.0069 124.4)",
+          "oklch(63% 0.0069 124.4)",
+          "oklch(75% 0.0062 124.4)",
+          "oklch(87% 0.0041 124.4)",
+          "oklch(95% 0.0021 124.4)"
+        ]
+      },
+      "nav-dot": {
+        "displayName": "Nav dot",
+        "canonical": "#bc653d",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0435 44.3)",
+          "oklch(27% 0.0807 44.3)",
+          "oklch(39% 0.1118 44.3)",
+          "oklch(51% 0.1242 44.3)",
+          "oklch(63% 0.1242 44.3)",
+          "oklch(75% 0.1118 44.3)",
+          "oklch(87% 0.0745 44.3)",
+          "oklch(95% 0.0372 44.3)"
+        ]
       }
     },
     "shadows": [
       {
         "name": "pop",
         "value": "0 8px 24px #12241c30",
-        "purpose": "Floating menu or transient feedback"
+        "purpose": "Menu or toast"
       },
       {
         "name": "dialog",
@@ -214,7 +304,7 @@
       {
         "name": "control",
         "value": "0 1px 3px #28382a24",
-        "purpose": "Selected segment"
+        "purpose": "Selected segment or current item in local navigation"
       }
     ],
     "breakpoints": [
@@ -223,8 +313,37 @@
         "value": "768px"
       },
       {
+        "name": "overview-two-columns",
+        "value": "1100px"
+      },
+      {
         "name": "supporting-panel",
         "value": "1180px"
+      },
+      {
+        "name": "sidebar-expanded",
+        "value": "1280px"
+      },
+      {
+        "name": "overview-three-columns",
+        "value": "1380px"
+      }
+    ],
+    "motion": [
+      {
+        "name": "rise",
+        "value": "0.8s cubic-bezier(.25,.6,.3,1)",
+        "purpose": "Content arriving, 8px up and from clear"
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Bars filling and cards settling"
+      },
+      {
+        "name": "sheet",
+        "value": "0.18s ease-out",
+        "purpose": "A sheet sliding in"
       }
     ]
   },
@@ -235,7 +354,7 @@
       "refersTo": "button-primary",
       "description": "The main action in a step.",
       "html": "<button class=\"ds-control\">Confirm</button>",
-      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#1f241f;color:#fdfdfa}.ds-control:hover{background:color-mix(in srgb,#1f241f 85%,#fdfdfa)}.ds-control:disabled{background:#e7e5de;color:#61655b;cursor:default}"
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#1f241f;color:#fdfdfa}.ds-control:hover{background:color-mix(in srgb,#1f241f 85%,#fdfdfa)}.ds-control:disabled{background:#e7e5de;color:#61655b;cursor:default}"
     },
     {
       "name": "Outline button",
@@ -243,7 +362,7 @@
       "refersTo": "button-outline",
       "description": "A secondary action with a visible edge.",
       "html": "<button class=\"ds-control\">Reset</button>",
-      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#fdfdfa;color:#1f241f;border-color:#808179}.ds-control:hover{background:#efeeeb}"
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{background:#fdfdfa;color:#1f241f;border-color:#808179}.ds-control:hover{background:#efeeeb}"
     },
     {
       "name": "Quiet button",
@@ -251,7 +370,7 @@
       "refersTo": "button-quiet",
       "description": "A low-emphasis action or exit.",
       "html": "<button class=\"ds-control\">Cancel</button>",
-      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:active{transform:translateY(1px)}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{padding-inline:8px;background:transparent;color:#1f241f}.ds-control:hover{text-decoration:underline;text-underline-offset:3px}.ds-control:focus-visible{outline-offset:0}"
+      "css": ".ds-control{min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:6px;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}.ds-control{padding-inline:8px;background:transparent;color:#1f241f}.ds-control:hover{text-decoration:underline;text-underline-offset:3px}.ds-control:focus-visible{outline-offset:0}"
     },
     {
       "name": "Field",
@@ -259,61 +378,78 @@
       "refersTo": "field",
       "description": "A visible label above a Paper field.",
       "html": "<label class=\"ds-field\">Label<input class=\"ds-control\" value=\"Workshop supplies\"></label>",
-      "css": ".ds-field{display:grid;gap:4px;color:#1f241f;font:600 16px/24px Onest,system-ui,sans-serif}.ds-control{box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #808179;border-radius:6px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-control[aria-invalid=true]{border:2px solid #84652b}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}"
+      "css": ".ds-field{display:grid;gap:8px;color:#1f241f;font:600 16px/24px Onest,system-ui,sans-serif}.ds-control{box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #808179;border-radius:6px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-control[aria-invalid=true]{padding:0 11px;border:2px solid #84652b}.ds-control:focus-visible{outline:2px solid #1f241f;outline-offset:2px}"
     },
     {
       "name": "Tracker",
       "kind": "card",
       "refersTo": "card",
-      "description": "An aligned name and figure, a track and a supporting line.",
-      "html": "<div class=\"ds-tracker\"><strong>Workshop supplies</strong><strong>£82.00 left</strong><span class=\"ds-track\" role=\"img\" aria-label=\"Progress 32%, reference marker 48%\"></span><small>£38.00 of £120.00 used</small></div>",
-      "css": ".ds-tracker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:12px 16px;border:1px solid #d0d0c7;border-radius:8px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-tracker strong{font-weight:600}.ds-track,.ds-tracker small{grid-column:1/-1}.ds-tracker small{color:#61655b;font-size:13px}.ds-track{position:relative;height:4px;border-radius:2px;background:#e7e5de}.ds-track:before{content:\"\";position:absolute;inset:0 68% 0 0;background:#7e5b3b;border-radius:2px}.ds-track:after{content:\"\";position:absolute;top:-3px;left:48%;width:2px;height:10px;border-radius:2px;background:#1f241f}"
+      "description": "An aligned name and figure, a track with an even-pace marker and a supporting line.",
+      "html": "<div class=\"ds-tracker\"><strong>Workshop supplies</strong><strong class=\"ds-figure\">£82.00 left</strong><span class=\"ds-track\" role=\"img\" aria-label=\"£82.00 of £120.00 left, ahead of an even pace of £76.00\"></span><small>of £120.00 · 19 days left</small></div>",
+      "css": ".ds-tracker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px;border:1px solid #d0d0c7;border-radius:8px;background:#fdfdfa;color:#1f241f;font:400 16px/24px Onest,system-ui,sans-serif}.ds-tracker strong{font-weight:600}.ds-tracker .ds-figure{font-weight:700;font-size:20px;line-height:28px}.ds-track,.ds-tracker small{grid-column:1/-1}.ds-tracker small{color:#61655b;font-size:13px;line-height:18px}.ds-track{position:relative;height:4px;border-radius:2px;background:#e7e5de}.ds-track:before{content:\"\";position:absolute;inset:0 32% 0 0;background:#7e5b3b;border-radius:2px}.ds-track:after{content:\"\";position:absolute;top:-3px;left:63%;width:2px;height:10px;transform:translateX(-50%);border-radius:2px;background:#1f241f}"
     },
     {
       "name": "Navigation selection",
       "kind": "nav",
       "refersTo": "nav-item-selected",
       "description": "The selected destination in the dark navigation region.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-control\" href=\"#patterns\" aria-current=\"location\">Patterns</a><a class=\"ds-control\" href=\"#controls\">Controls</a></nav>",
-      "css": ".ds-nav{display:grid;gap:4px;padding:12px;background:#1c3929;font:600 16px/24px Onest,system-ui,sans-serif}.ds-control{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;color:#b4c2b6;text-decoration:none}.ds-control:hover,.ds-control:active,.ds-control[aria-current]{background:#304c3c;color:#fdfdfa}.ds-control[aria-current]{font-weight:700}.ds-control:focus-visible{outline:2px solid #fdfdfa;outline-offset:2px}"
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-control\" href=\"#overview\" aria-current=\"page\">Overview</a><a class=\"ds-control\" href=\"#components\">Components</a></nav>",
+      "css": ".ds-nav{display:grid;gap:4px;padding:12px;background:#1c3929;font:400 16px/24px Onest,system-ui,sans-serif}.ds-control{display:flex;align-items:center;min-height:46px;padding:0 8px;border-radius:6px;color:#efeeeb;text-decoration:none}.ds-control:hover{background:#ffffff33}.ds-control[aria-current]{background:#304c3c;color:#fdfdfa;font-weight:700}.ds-control:focus-visible{outline:2px solid #fdfdfa;outline-offset:2px}"
+    },
+    {
+      "name": "Next-thing card",
+      "kind": "card",
+      "refersTo": "next-card",
+      "description": "The one dark card on a page, with one action.",
+      "html": "<div class=\"ds-next\"><h2>Order more printing paper</h2><p>Studio · about a week of sheets left</p><button>Mark as ordered</button></div>",
+      "css": ".ds-next{padding:24px;border-radius:8px;background:#1c3929;color:#fdfdfa;font:400 16px/24px Onest,system-ui,sans-serif}.ds-next h2{margin:0;font-size:20px;font-weight:700;line-height:28px}.ds-next p{margin:4px 0 0;color:#b4c2b6;font-size:13px;line-height:18px}.ds-next button{width:100%;min-height:44px;margin-top:16px;border:0;border-radius:6px;background:#fdfdfa;color:#1f241f;font:600 16px/24px Onest,system-ui,sans-serif;cursor:pointer}.ds-next button:hover{background:#efeeeb}.ds-next button:focus-visible{outline:2px solid #fdfdfa;outline-offset:2px}"
+    },
+    {
+      "name": "Critical notice",
+      "kind": "feedback",
+      "refersTo": "notice-critical",
+      "description": "News that something on the page failed, and how to recover.",
+      "html": "<div class=\"ds-notice\" role=\"alert\">Your changes aren’t saved. Check your connection, then try again.</div>",
+      "css": ".ds-notice{padding:12px 16px;border:1px solid #a54232;border-radius:12px;background:#fbf0ed;color:#1f241f;font:400 14px/24px Onest,system-ui,sans-serif}"
     }
   ],
   "narrative": {
     "northStar": "Light Walls, Painted Joinery",
-    "overview": "North pairs plaster-pale walls and paper surfaces with warm stone edges and a single deep bottle-green navigation region. The result feels like a calm, well-made room. Typography, alignment and visible gaps give the content its structure.\n\nThe portable system follows North’s committed visual foundation. A phone presents the same content in a single column, and a wider screen can place related content beside it.",
+    "overview": "North pairs plaster-pale walls and paper surfaces with warm stone edges and deep bottle-green navigation, like painted joinery. The result feels like a calm, well-made room. Typography, alignment and visible gaps give the content its structure, so not everything needs a card, icon or badge.",
     "keyCharacteristics": [
       "Onest throughout, with three text weights.",
-      "Hedgerow for navigation and Ink for actions.",
+      "Hedgerow for navigation and the one next thing to do. Ink for actions.",
       "Fine warm borders, tailored corners and restrained shadows.",
       "Words and icons alongside assessment colour."
     ],
     "rules": [
       {
         "name": "The One Joinery Rule",
-        "body": "Reserve Hedgerow for the navigation region. Use Ink for actions on light surfaces.",
+        "body": "Keep Hedgerow for the navigation, the one next-thing card and a passing toast. Use Ink for actions on light surfaces.",
         "section": "colors"
       },
       {
         "name": "The Assessment Colour Rule",
-        "body": "Use Fern and Ochre alongside an icon and words for a section’s assessment. Keep individual figures and item states in Ink. Field errors use an Ochre border and icon with Ink guidance.",
+        "body": "Use Fern and Ochre alongside an icon and words for a whole section’s assessment. Keep individual figures, item states and “Not up to date” in Ink. Field errors use an Ochre border and icon with Ink guidance.",
         "section": "colors"
       },
       {
         "name": "The Figures Rule",
-        "body": "Use lining figures. Add tabular figures for aligned columns and values that change in place. Set numeric variants after any CSS font shorthand.",
+        "body": "Use lining figures. Add tabular figures only for aligned columns and values that change in place. Set numeric variants after any CSS font shorthand.",
         "section": "typography"
       }
     ],
     "dos": [
-      "Do use one Ink primary action per step.",
+      "Do use one Ink primary action per step, including for removing or discarding.",
       "Do pair status with words and an icon.",
       "Do write dates in full, such as “9 November”.",
-      "Do check the layout at 375 × 812 and 1440 × 900."
+      "Do check the layout at 375 × 812, 1440 × 900 and 2000px wide."
     ],
     "donts": [
       "Reserve shadows for floating surfaces and the selected segment.",
       "Reserve pill shapes for count badges.",
-      "Start with the heading itself and put any supporting text underneath."
+      "Start with the heading itself and put any supporting text underneath.",
+      "Keep red for a problem with the page as a whole. A slip in a field is Ochre."
     ]
   }
 }

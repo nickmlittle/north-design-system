@@ -28,25 +28,42 @@
   --status-attention: var(--ochre);
   --focus: var(--ink);
 
+  /* Page notices */
+  --warning: #8a5a14;
+  --warning-surface: #fff3db;
+  --critical: #a54232;
+  --critical-surface: #fbf0ed;
+
+  /* Loading placeholders */
+  --placeholder: #f5f7f2;
+
   /* Navigation */
   --nav-surface: var(--hedgerow);
   --nav-text: var(--paper);
+  --nav-text-resting: var(--pale-pebble);
   --nav-text-muted: var(--hedgerow-muted);
   --nav-selected: var(--hedgerow-raised);
   --nav-badge: var(--paper);
   --on-nav-badge: var(--hedgerow);
   --nav-focus: var(--paper);
+  --nav-hover: #ffffff33;
+  --nav-divider: #ffffff33;
+  --nav-dot: #bc653d;
   --tab-icon-width: 56px;
   --tab-icon-height: 28px;
-  --badge-height: 18px;
-  --badge-padding: 5px;
+  --badge-height: 22px;
+  --badge-padding: 8px;
   --sidebar-width: 232px;
+  --rail-width: 68px;
+  --nav-item-height: 46px;
+  --nav-height: 60px;
 
   /* Type */
   --font-ui: 'Onest', system-ui, sans-serif;
   --heading-line: 28px;
   --body-line: 24px;
   --small-line: 18px;
+  --type-title: 700 28px/35px var(--font-ui);
   --type-heading: 700 20px/var(--heading-line) var(--font-ui);
   --type-body: 400 16px/var(--body-line) var(--font-ui);
   --type-small: 400 13px/var(--small-line) var(--font-ui);
@@ -54,8 +71,6 @@
   --weight-regular: 400;
   --weight-medium: 600;
   --weight-bold: 700;
-  --text-title-small: 28px;
-  --text-title-large: 42px;
 
   /* Spacing and layout */
   --space-1: 4px;
@@ -66,22 +81,28 @@
   --space-6: 32px;
   --space-7: 48px;
   --page-width: 1208px;
+  --page-width-wide: 1504px;
   --tracker-min-width: 280px;
   --note-measure: 60ch;
   --page-side-gutter: 48px;
   --panel-width-narrow: 320px;
+  --main-column-width: calc(var(--page-width) - 2 * var(--page-side-gutter) - var(--space-7) - var(--panel-width-narrow));
+  --avatar: 32px;
 
-  /* Shape, depth and rhythm */
+  /* Shape and depth */
   --hairline: 1px;
   --target: 44px;
   --radius-card: 8px;
   --radius-card-inner: calc(var(--radius-card) - var(--card-border));
   --radius-control: 6px;
+  --radius-segment: 4px;
+  --radius-sheet: 12px;
   --radius-bar: 2px;
   --radius-pill: 999px;
   --card-border: var(--hairline);
   --card-padding-block: var(--space-3);
   --card-padding-inline: var(--space-4);
+  --card-inset: calc(var(--card-padding-inline) + var(--card-border));
   --focus-width: 2px;
   --focus-offset: 2px;
   --track-height: 4px;
@@ -92,7 +113,12 @@
   --shadow-dialog: 0 16px 60px #12241c30;
   --scrim: #12241c66;
 
-  --radius-segment: 4px;
-  --radius-sheet: 12px;
-  --nav-height: 60px;
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --rise: var(--space-2);
+  --rise-time: .8s;
+  --rise-ease: cubic-bezier(.25, .6, .3, 1);
 }
+
+@media (max-width: 767px) { :root { --page-side-gutter: 20px; } }
+@media (max-width: 640px) { :root { --page-side-gutter: 16px; } }

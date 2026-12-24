@@ -35,25 +35,42 @@
   --status-attention: var(--ochre);
   --focus: var(--ink);
 
+  /* Page notices */
+  --warning: #8a5a14;
+  --warning-surface: #fff3db;
+  --critical: #a54232;
+  --critical-surface: #fbf0ed;
+
+  /* Loading placeholders */
+  --placeholder: #f5f7f2;
+
   /* Navigation */
   --nav-surface: var(--hedgerow);
   --nav-text: var(--paper);
+  --nav-text-resting: var(--pale-pebble);
   --nav-text-muted: var(--hedgerow-muted);
   --nav-selected: var(--hedgerow-raised);
   --nav-badge: var(--paper);
   --on-nav-badge: var(--hedgerow);
   --nav-focus: var(--paper);
+  --nav-hover: #ffffff33;
+  --nav-divider: #ffffff33;
+  --nav-dot: #bc653d;
   --tab-icon-width: 56px;
   --tab-icon-height: 28px;
-  --badge-height: 18px;
-  --badge-padding: 5px;
+  --badge-height: 22px;
+  --badge-padding: 8px;
   --sidebar-width: 232px;
+  --rail-width: 68px;
+  --nav-item-height: 46px;
+  --nav-height: 60px;
 
   /* Type */
   --font-ui: 'Onest', system-ui, sans-serif;
   --heading-line: 28px;
   --body-line: 24px;
   --small-line: 18px;
+  --type-title: 700 28px/35px var(--font-ui);
   --type-heading: 700 20px/var(--heading-line) var(--font-ui);
   --type-body: 400 16px/var(--body-line) var(--font-ui);
   --type-small: 400 13px/var(--small-line) var(--font-ui);
@@ -61,8 +78,6 @@
   --weight-regular: 400;
   --weight-medium: 600;
   --weight-bold: 700;
-  --text-title-small: 28px;
-  --text-title-large: 42px;
 
   /* Spacing and layout */
   --space-1: 4px;
@@ -73,22 +88,28 @@
   --space-6: 32px;
   --space-7: 48px;
   --page-width: 1208px;
+  --page-width-wide: 1504px;
   --tracker-min-width: 280px;
   --note-measure: 60ch;
   --page-side-gutter: 48px;
   --panel-width-narrow: 320px;
+  --main-column-width: calc(var(--page-width) - 2 * var(--page-side-gutter) - var(--space-7) - var(--panel-width-narrow));
+  --avatar: 32px;
 
-  /* Shape, depth and rhythm */
+  /* Shape and depth */
   --hairline: 1px;
   --target: 44px;
   --radius-card: 8px;
   --radius-card-inner: calc(var(--radius-card) - var(--card-border));
   --radius-control: 6px;
+  --radius-segment: 4px;
+  --radius-sheet: 12px;
   --radius-bar: 2px;
   --radius-pill: 999px;
   --card-border: var(--hairline);
   --card-padding-block: var(--space-3);
   --card-padding-inline: var(--space-4);
+  --card-inset: calc(var(--card-padding-inline) + var(--card-border));
   --focus-width: 2px;
   --focus-offset: 2px;
   --track-height: 4px;
@@ -99,141 +120,451 @@
   --shadow-dialog: 0 16px 60px #12241c30;
   --scrim: #12241c66;
 
-  --radius-segment: 4px;
-  --radius-sheet: 12px;
-  --nav-height: 60px;
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --rise: var(--space-2);
+  --rise-time: .8s;
+  --rise-ease: cubic-bezier(.25, .6, .3, 1);
 }
+
+@media (max-width: 767px) { :root { --page-side-gutter: 20px; } }
+@media (max-width: 640px) { :root { --page-side-gutter: 16px; } }
 </style>
-<style id="components">
-* { box-sizing: border-box; }
-html { scroll-padding-block: var(--space-4) calc(var(--nav-height) + var(--space-4)); }
+<style id="component-styles">
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: var(--space-5) calc(var(--nav-height) + var(--space-4)); }
 body { margin: 0; color: var(--ink); background: var(--surface-page); font: var(--type-body); font-variant-numeric: lining-nums; }
-:is(h1, h2, h3, p, ul) { margin: 0; }
-h1 { font: var(--type-heading); }
-h2 { font: var(--type-heading); font-size: 20px; }
-h3 { font: inherit; font-weight: var(--weight-medium); }
+:is(h1, h2, h3, h4, p, ul, dl, dd, fieldset) { margin: 0; }
+h1 { font: var(--type-title); }
+h2 { font: var(--type-heading); }
+:is(h3, h4) { font: inherit; font-weight: var(--weight-medium); }
 ul { list-style: none; padding: 0; }
-:focus-visible { outline: var(--focus-width) solid var(--ring, var(--focus)); outline-offset: var(--focus-offset); }
-::selection { background: var(--linen); color: var(--ink); }
 a { color: inherit; }
-button, input { font: inherit; color: inherit; }
+:is(button, input, select) { font: inherit; color: inherit; margin: 0; }
+button { cursor: pointer; }
 svg { flex: none; }
-.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+:focus-visible { outline: var(--focus-width) solid var(--ring, var(--focus)); outline-offset: var(--focus-offset); }
+[tabindex="-1"]:focus { outline: none; }
+::selection { background: var(--linen); color: var(--ink); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .symbols { position: absolute; width: 0; height: 0; }
+
+/* Icons: 16px with a 1.75px stroke in content. */
+.icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.625; stroke-linecap: round; stroke-linejoin: round; }
+.chevron { color: var(--moss); }
+
+/* Text */
 .supporting { font: var(--type-small); color: var(--moss); }
-.figure { font-weight: var(--weight-medium); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.note { font: var(--type-small); text-wrap: pretty; }
+.sentence { max-width: var(--note-measure); text-wrap: pretty; }
+.figure { font-weight: var(--weight-medium); white-space: nowrap; }
+.figure--column { font-variant-numeric: tabular-nums lining-nums; }
 
-.shell-nav { --ring: var(--nav-focus); position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); padding: var(--space-6) var(--space-3); background: var(--nav-surface); color: var(--nav-text); }
-.wordmark { margin: 0 var(--space-3) var(--space-6); font-size: var(--text-title-small); font-weight: var(--weight-bold); line-height: 1.3; }
-.shell-nav ul { display: grid; gap: var(--space-1); }
-.nav-item { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target); padding: 0 var(--space-3); border-radius: var(--radius-control); color: var(--nav-text-muted); text-decoration: none; font-weight: var(--weight-medium); }
-.nav-item:hover { color: var(--nav-text); }
-.nav-item[aria-current] { background: var(--nav-selected); color: var(--nav-text); font-weight: var(--weight-bold); }
-.nav-icon { display: grid; place-items: center; }
+/* Navigation: a sidebar or rail from 768px, a bottom bar below it. */
+.skip-link { position: fixed; z-index: 30; inset: var(--space-3) auto auto var(--space-3); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--nav-surface); color: var(--nav-text-resting); font-weight: var(--weight-bold); text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { --ring: var(--nav-focus); transform: none; }
+.shell-nav { --ring: var(--nav-focus); position: fixed; z-index: 10; background: var(--nav-surface); color: var(--nav-text-resting); }
+.shell-nav button { border: 0; background: none; text-align: start; }
+.nav-item { position: relative; display: flex; align-items: center; color: inherit; border-radius: var(--radius-control); text-decoration: none; }
+.nav-item[aria-current] { color: var(--nav-text); font-weight: var(--weight-bold); }
+.nav-icon { position: relative; display: grid; flex: none; place-items: center; }
+.nav-icon .icon { width: 22px; height: 22px; stroke-width: 2; }
+.count { min-width: var(--badge-height); padding-inline: var(--badge-padding); border-radius: var(--radius-pill); background: var(--nav-badge); color: var(--on-nav-badge); font: var(--type-small); font-weight: var(--weight-bold); line-height: var(--badge-height); text-align: center; }
 
-main { margin-inline-start: var(--sidebar-width); }
-.page { max-width: var(--page-width); margin-inline: auto; padding: var(--space-6) var(--page-side-gutter) var(--space-7); }
-.page-header { margin-block-end: var(--space-6); }
-.page-header h1 { font-size: clamp(var(--text-title-small), 3vw, var(--text-title-large)); line-height: 1.1; font-weight: var(--weight-regular); letter-spacing: -.8px; }
-.page-header p { margin-block-start: var(--space-2); color: var(--moss); }
-.gallery, .primary-column, .secondary-column { display: grid; align-content: start; gap: var(--space-7); min-width: 0; }
-.section { display: grid; gap: var(--space-2); }
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-2); }
-.status { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--type-small); font-weight: var(--weight-medium); color: var(--status-positive); }
-.status .icon { width: 16px; height: 16px; }
+@media (min-width: 768px) {
+  .shell-nav { display: flex; flex-direction: column; inset: 0 auto 0 0; width: var(--rail-width); padding: 36px var(--space-2) var(--space-3); }
+  .nav-head { display: flex; align-items: center; min-height: var(--nav-item-height); margin: 7px 0 17px; }
+  .wordmark { display: none; flex: 1; padding-inline-start: var(--space-2); font: var(--type-title); }
+  .nav-toggle { display: grid; place-items: center; width: 52px; height: var(--nav-item-height); padding: 0; border-radius: var(--radius-card); color: inherit; }
+  .nav-toggle .icon { width: 20px; height: 20px; stroke-width: 2.4; }
+  .nav-toggle:is(:hover, [aria-expanded="true"]) { background: #ffffff1f; }
+  .shell-nav ul { display: grid; gap: var(--space-1); }
+  .nav-item { gap: var(--space-3); width: 100%; min-height: var(--nav-item-height); padding: var(--space-2); }
+  .nav-item:hover { background: var(--nav-hover); }
+  .nav-item[aria-current] { background: var(--nav-selected); }
+  .nav-icon { width: 34px; height: 30px; }
+  .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav-foot { margin-block-start: auto; padding-block-start: var(--space-3); border-block-start: var(--hairline) solid var(--nav-divider); }
+  .count { position: absolute; inset: 2px 2px auto auto; width: 8px; min-width: 0; height: 8px; padding: 0; border: 2px solid var(--nav-surface); border-radius: 50%; background: var(--nav-dot); font-size: 0; }
+  .nav-wide .shell-nav { width: var(--sidebar-width); padding-inline: var(--space-3); }
+  .nav-wide .wordmark { display: block; }
+  .nav-wide .nav-toggle { width: var(--target); }
+  .nav-wide .nav-label { position: static; flex: 1; width: auto; height: auto; clip-path: none; }
+  .nav-wide .nav-icon .count, html:not(.nav-wide) .nav-item > .count { display: none; }
+  .nav-wide .count { position: static; width: auto; min-width: var(--badge-height); height: auto; padding-inline: var(--badge-padding); border: 0; border-radius: var(--radius-pill); background: var(--nav-badge); font-size: 13px; }
+  main { margin-inline-start: var(--rail-width); }
+  .nav-wide main { margin-inline-start: var(--sidebar-width); }
+}
+
+/* Page */
+.page { display: grid; gap: var(--space-6); width: 100%; max-width: var(--page-width); margin-inline: auto; padding: var(--space-6) var(--page-side-gutter); }
+.page--wide { max-width: var(--page-width-wide); }
+.page > * { min-width: 0; }
+.today { font: var(--type-small); }
+.basis { display: flex; height: var(--small-line); align-items: center; font: var(--type-small); color: var(--moss); }
+.basis > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.basis .button { flex: none; padding-inline: 0; margin-inline: 0; }
+.title-button { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--target); margin-block: calc((35px - var(--target)) / 2); padding: 0; border: 0; background: none; font: inherit; }
+.title-button:hover { text-decoration: underline; }
+.back { grid-area: 1 / 1; justify-self: start; margin-block-end: calc(var(--space-2) + (var(--small-line) - var(--target)) / 2); }
+.account { display: grid; place-items: center; width: var(--target); height: var(--target); padding: 0; border: 0; border-radius: 50%; background: none; }
+.account span { display: grid; place-items: center; width: var(--avatar); height: var(--avatar); border: var(--hairline) solid var(--lichen); border-radius: 50%; background: var(--paper); }
+@media (min-width: 768px) {
+  .page-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4); }
+  .title-row { display: contents; }
+  .title-row > :first-child { grid-area: 2 / 1; }
+  .page-date { grid-area: 3 / 1; }
+  .header-actions { grid-area: 2 / 2 / span 2 / auto; display: flex; gap: var(--space-3); }
+  .phone-only, .account { display: none; }
+}
+
+/* Sections. The heading's row is a 44px target that overhangs its 28px line. */
+.section { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-2); min-height: var(--target); margin-block: calc((var(--heading-line) - var(--target)) / 2); padding-inline-end: var(--card-inset); }
+.section-head :is(.status, .figure) { margin-inline-start: auto; }
+.section-title button { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--target); padding: 0; border: 0; background: none; font: inherit; }
+.section-title button:hover { text-decoration: underline; }
+[aria-expanded="true"] > .chevron--turns { transform: rotate(90deg); }
+.quiet-heading { font: var(--type-small); font-weight: var(--weight-medium); color: var(--moss); }
+.status { display: inline-flex; align-items: baseline; gap: var(--space-2); font-weight: var(--weight-medium); color: var(--status-positive); white-space: nowrap; }
+.status .icon { align-self: center; }
 .status--attention { color: var(--status-attention); }
-.status--neutral { color: var(--ink); }
+.status--incomplete, .status--item { color: var(--ink); }
 
-.card { border: var(--card-border) solid var(--lichen); border-radius: var(--radius-card); background: var(--paper); }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-2) var(--space-4); padding: var(--card-padding-block) var(--card-padding-inline); }
-.row > :first-child { overflow-wrap: anywhere; }
+/* Section tabs: phones only, one section at a time. */
+.tabs { display: none; }
+
+/* Cards, rows and trackers */
+.card { overflow: hidden; border: var(--card-border) solid var(--lichen); border-radius: var(--radius-card); background: var(--paper); }
 .card > li + li { border-block-start: var(--hairline) solid var(--divider); }
-.row .supporting { display: block; }
-.trackers { display: grid; border: var(--card-border) solid var(--lichen); border-radius: var(--radius-card); background: var(--paper); }
-.tracker { border: 0; border-radius: 0; }
-.tracker + .tracker { border-block-start: var(--hairline) solid var(--divider); }
-.tracker .supporting, .track { grid-column: 1 / -1; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: center; width: 100%; padding: var(--card-padding-block) var(--card-padding-inline); border: 0; background: none; color: inherit; text-align: start; text-decoration: none; }
+.row > :first-child { overflow-wrap: anywhere; }
+.row > :is(.track, .supporting, .note) { grid-column: 1 / -1; }
+:is(a, button).row:hover { background: var(--surface-page); }
+:is(.row, .card-action, summary):focus-visible { outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--radius-card-inner); }
+.row-name { font-weight: var(--weight-medium); }
+.row-text { display: grid; min-width: 0; }
 .track { position: relative; height: var(--track-height); border-radius: var(--radius-bar); background: var(--track); }
 .track::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill); border-radius: inherit; background: var(--progress); }
-.track::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: var(--mark); width: var(--pace-width); height: var(--pace-height); transform: translate(-50%, -50%); border-radius: var(--radius-bar); background: var(--ink); }
+.track--paced::after { content: ""; position: absolute; inset: 50% auto auto var(--mark); width: var(--pace-width); height: var(--pace-height); transform: translate(-50%, -50%); border-radius: var(--radius-bar); background: var(--ink); }
+.overview .tracker > :nth-child(2) { font: var(--type-heading); }
+.tracker > :nth-child(2) { text-align: end; }
+.card-action { display: flex; align-items: center; gap: var(--space-1); width: 100%; min-height: var(--target); margin-block-start: calc(-1 * var(--space-1)); padding: var(--space-2) var(--card-padding-inline) var(--card-padding-block); border: 0; background: none; font-weight: var(--weight-medium); text-align: start; }
+.card-action:hover { text-decoration: underline; }
+.tracker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--tracker-min-width), 100%), 1fr)); gap: var(--space-4); }
 
-.segmented { display: inline-flex; justify-self: start; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: var(--radius-control); background: var(--track); }
-.segmented label { position: relative; display: grid; align-items: center; min-height: var(--target); padding: 0 var(--space-3); border-radius: var(--radius-segment); color: var(--moss); font-weight: var(--weight-medium); cursor: pointer; }
-.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.segmented label:hover { color: var(--ink); }
-.segmented label:has(:checked) { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-control); }
-.segmented label:has(:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-offset)); }
-.records { align-content: start; }
-.records:has(#compact:checked) .row .supporting { display: none; }
+/* Records: two lines, or one line of columns when the card itself has 640px. */
+.records { container-type: inline-size; }
+.record { grid-template-areas: "name amount" "meta group"; row-gap: var(--space-1); align-items: baseline; }
+.record > :nth-child(1) { grid-area: name; }
+.record > :nth-child(2) { grid-area: meta; }
+.record > :nth-child(3) { grid-area: group; font: var(--type-small); text-align: end; }
+.record > :nth-child(4) { grid-area: amount; text-align: end; }
+@container (min-width: 640px) {
+  .record { grid-template-columns: minmax(0, 1fr) 13rem 9rem 4.5rem; grid-template-areas: "name meta group amount"; }
+  .record > :nth-child(3) { font: var(--type-body); text-align: start; }
+}
 
-.specimens { display: grid; gap: var(--space-4); }
-.specimens + .specimens { margin-block-start: var(--space-4); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--target); padding: 0 var(--space-4); border: var(--hairline) solid transparent; border-radius: var(--radius-control); font-weight: var(--weight-medium); background: transparent; color: var(--ink); cursor: pointer; }
+/* Grouped rows */
+.group + .group { border-block-start: var(--hairline) solid var(--lichen); }
+.group summary { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--card-padding-inline); font-weight: var(--weight-medium); list-style: none; cursor: pointer; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary:hover { background: var(--surface-page); }
+.group summary .figure { margin-inline-start: auto; }
+.group[open] .chevron { transform: rotate(90deg); }
+.group li { border-block-start: var(--hairline) solid var(--divider); }
+.group .row { padding-inline-start: 40px; }
+.group li .figure { font-weight: var(--weight-regular); }
+
+/* Task links: rows on the page itself, not in a card. */
+.task { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--target); padding: var(--space-2) 0; border: 0; background: none; text-align: start; text-decoration: none; }
+.task .chevron { margin-inline-end: calc(-1 * var(--space-1)); }
+.task:hover .task-title { text-decoration: underline; text-underline-offset: 3px; }
+.tasks li + li { border-block-start: var(--hairline) solid var(--lichen); }
+
+/* The next thing: one Hedgerow card at most. */
+.next-card { --ring: var(--nav-focus); padding: var(--space-5); border-radius: var(--radius-card); background: var(--nav-surface); color: var(--nav-text); }
+.next-card h2 { text-wrap: balance; }
+.next-card .supporting { margin-block-start: var(--space-1); color: var(--nav-text-muted); }
+.next-card .button--primary { width: 100%; margin-block-start: var(--space-4); border-color: var(--paper); background: var(--paper); color: var(--ink); }
+
+/* Timeline: dated stops, soonest first. */
+.event { position: relative; display: grid; padding-block: var(--space-2); padding-inline-start: var(--space-5); }
+.event::before { content: ""; position: absolute; inset: 0 auto 0 4px; width: 2px; background: var(--lichen); }
+.event:last-child::before { inset-block-end: 50%; }
+.event::after { content: ""; position: absolute; inset: calc(50% - 5px) auto auto 0; width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface-page); }
+.event strong { font-weight: var(--weight-medium); }
+.event--quiet strong { font-weight: var(--weight-regular); color: var(--moss); }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--target); padding: 0 var(--space-4); border: var(--hairline) solid transparent; border-radius: var(--radius-control); background: none; color: var(--ink); font-weight: var(--weight-medium); text-decoration: none; cursor: pointer; }
 .button--primary { background: var(--ink); color: var(--paper); }
 .button--primary:hover { background: color-mix(in srgb, var(--ink) 85%, var(--paper)); }
+.next-card .button--primary:hover { background: var(--surface-page); }
 .button--outline { border-color: var(--control-border); background: var(--paper); }
 .button--outline:hover { background: var(--surface-page); }
-.button--quiet { padding-inline: var(--space-2); }
-.button--quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+.button--outline[aria-pressed="true"] { padding-inline: calc(var(--space-4) - var(--hairline)); border: 2px solid var(--ink); }
+.button--small { padding-inline: var(--space-3); font: var(--type-small); font-weight: var(--weight-medium); }
+/* Quiet text sits where plain text would: its 44px target overhangs the line. Set --button-line to that line's height. */
+.button--quiet { --button-line: var(--body-line); margin: calc((var(--button-line) - var(--target)) / 2) calc(-1 * var(--space-2)); padding-inline: var(--space-2); border: 0; }
+.button--quiet.button--small { --button-line: var(--small-line); }
+.button--quiet:hover { text-decoration: underline; }
 .button--quiet:focus-visible { outline-offset: 0; }
-.button--icon { width: var(--target); padding: 0; }
-.button--primary:disabled { background: var(--track); color: var(--moss); cursor: default; }
+.button--icon { flex: none; width: var(--target); padding: 0; }
+.button--quiet.button--icon { margin-block: 0; }
+.button:disabled { color: var(--moss); text-decoration: none; cursor: default; }
+.button--primary:disabled { background: var(--track); }
+.button--outline:disabled { background: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.actions--stacked { display: grid; justify-items: center; gap: var(--space-2); max-width: 360px; }
+.actions--stacked .button--primary { width: 100%; }
+.actions--stacked .button--quiet { margin-block: 0; }
 
-.field { display: grid; gap: var(--space-1); }
-.field label { font-weight: var(--weight-medium); }
-.field input { width: 100%; min-width: 0; min-height: var(--target); padding-inline: var(--space-3); border: var(--hairline) solid var(--control-border); border-radius: var(--radius-control); background: var(--paper); }
-.field input[aria-invalid="true"] { padding-inline: calc(var(--space-3) - var(--hairline)); border: 2px solid var(--status-attention); }
-.field-error { display: flex; gap: var(--space-2); color: var(--ink); font: var(--type-small); font-weight: var(--weight-medium); }
-.field-error[hidden] { display: none; }
-.field-error .icon { width: 16px; height: 18px; color: var(--status-attention); }
+/* Fields */
+.field { display: grid; gap: var(--space-2); min-width: 0; }
+.field > label { font-weight: var(--weight-medium); }
+.control { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-width: 0; min-height: var(--target); padding-inline: var(--space-3); border: var(--hairline) solid var(--control-border); border-radius: var(--radius-control); background-color: var(--paper); }
+.control input { flex: 1; width: 0; min-width: 0; align-self: stretch; padding: 0; border: 0; background: none; outline: none; }
+.control:focus-within:has(:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.control > :is(.icon, .unit) { color: var(--moss); }
+.unit { font-weight: var(--weight-medium); }
+.control--amount { gap: var(--space-1); }
+.control--amount input { font-weight: var(--weight-medium); font-variant-numeric: tabular-nums lining-nums; }
+.control:has([aria-invalid="true"]) { padding-inline: calc(var(--space-3) - var(--hairline)); border: 2px solid var(--status-attention); }
+.control:has([aria-invalid="true"]):focus-within { outline-offset: 0; }
+::placeholder { color: var(--moss); opacity: 1; }
+select.control { display: block; padding-inline-end: var(--space-6); appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--moss) 50%), linear-gradient(135deg, var(--moss) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.field-error { display: flex; gap: var(--space-2); font: var(--type-small); font-weight: var(--weight-medium); }
+.field-error .icon { height: var(--small-line); color: var(--status-attention); }
+.check { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-3); align-items: center; min-height: var(--target); font-weight: var(--weight-medium); cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--ink); }
+.form { display: grid; align-content: start; gap: var(--space-4); }
+.form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 
-.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: var(--space-3); }
-.swatch { display: grid; gap: var(--space-1); font: var(--type-small); }
-.swatch-color { height: 40px; border: var(--hairline) solid var(--lichen); border-radius: var(--radius-control); background: var(--swatch); }
-.swatch strong { font-weight: var(--weight-medium); }
-.swatch span:last-child { color: var(--moss); font-variant-numeric: lining-nums tabular-nums; }
-.type-specimens { display: grid; gap: var(--space-2); }
-.type-specimens p:first-child { font: var(--type-heading); }
-.type-specimens p:last-child { font: var(--type-small); color: var(--moss); }
+/* Choices */
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2); min-width: 0; padding: 0; border: 0; }
+.choices legend { margin-block-end: var(--space-2); padding: 0; font-weight: var(--weight-medium); }
+.choice { --edge: var(--hairline); position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--target); padding: calc(var(--space-2) - var(--edge)) calc(var(--space-3) - var(--edge)); border: var(--edge) solid var(--control-border); border-radius: var(--radius-control); background: var(--paper); cursor: pointer; }
+.choice:hover { background: var(--linen); }
+.choice .icon { visibility: hidden; }
+.choice:has(:checked) { --edge: 2px; border-color: var(--ink); background: var(--paper); font-weight: var(--weight-medium); }
+.choice:has(:checked) .icon { visibility: visible; }
+.choice:has(:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+:is(.choice, .segmented label) input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.segmented { display: inline-flex; flex-wrap: wrap; justify-self: start; gap: 2px; min-width: 0; padding: 2px; border: 0; border-radius: var(--radius-control); background: var(--track); }
+.segmented label { position: relative; display: grid; align-items: center; min-height: var(--target); padding-inline: var(--space-3); border-radius: var(--radius-segment); color: var(--moss); font-weight: var(--weight-medium); cursor: pointer; }
+.segmented label:hover { color: var(--ink); }
+.segmented label:has(:checked) { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-control); }
+.segmented label:has(:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
 
-.sheet { width: min(560px, calc(100% - var(--space-7))); max-height: calc(100dvh - var(--space-7)); padding: 0; border: var(--hairline) solid var(--lichen); border-radius: var(--radius-sheet); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-dialog); }
-.sheet[open] { display: flex; flex-direction: column; }
+.lines li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); }
+.lines li + li { border-block-start: var(--hairline) solid var(--divider); }
+.muted { color: var(--moss); font-weight: var(--weight-regular); }
+
+/* Menu */
+.menu-anchor { position: relative; }
+.menu { position: absolute; z-index: 5; inset: calc(100% + var(--space-2)) 0 auto auto; display: grid; min-width: min(280px, calc(100vw - 2 * var(--space-4))); padding: var(--space-1); border: var(--hairline) solid var(--lichen); border-radius: var(--radius-card); background: var(--paper); box-shadow: var(--shadow-pop); }
+.menu--start { inset-inline: 0 auto; }
+.menu button { min-height: var(--target); padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-control); background: none; font: var(--type-body); text-align: start; }
+.menu button:hover { background: var(--surface-page); }
+.menu button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+.menu [aria-current] { font-weight: var(--weight-medium); }
+
+/* Local navigation inside a page */
+.local-nav ul { display: grid; gap: 2px; }
+.local-nav a { display: flex; align-items: center; min-height: var(--target); padding-inline: var(--space-3); border-radius: var(--radius-control); font-weight: var(--weight-medium); text-decoration: none; }
+.local-nav a:hover { background: var(--paper); }
+.local-nav a[aria-current] { background: var(--paper); box-shadow: var(--shadow-control); }
+
+/* Notice, toast, empty and loading */
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--hairline) solid var(--lichen); border-radius: var(--radius-sheet); background: var(--paper); font-size: 14px; }
+.notice > .icon { width: 18px; height: 18px; stroke-width: 2.3; }
+.notice > p { flex: 1 1 240px; }
+.notice .actions { gap: var(--space-3) var(--space-5); font-size: 16px; }
+.notice--warning { border-color: var(--warning); background: var(--warning-surface); }
+.notice--warning > .icon { color: var(--warning); }
+.notice--critical { border-color: var(--critical); background: var(--critical-surface); }
+.notice--critical > .icon { color: var(--critical); }
+.toast { --ring: var(--nav-focus); position: fixed; z-index: 20; inset: auto var(--space-5) var(--space-5) auto; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sheet); background: var(--nav-surface); color: var(--nav-text); font: var(--type-small); font-weight: var(--weight-medium); box-shadow: var(--shadow-pop); }
+.toast:not(:has(span:not(:empty))) { visibility: hidden; }
+.toast button { position: relative; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--weight-bold); text-decoration: underline; }
+.toast button::before { content: ""; position: absolute; inset: 50% calc(-1 * var(--space-2)) auto; height: var(--target); transform: translateY(-50%); }
+.empty { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-5) var(--card-padding-inline); border: var(--card-border) solid var(--lichen); border-radius: var(--radius-card); background: var(--paper); }
+.empty .button { margin-block-start: var(--space-2); }
+.skeleton { display: grid; gap: var(--space-3); animation: show .2s .25s backwards; }
+.skeleton span { height: var(--target); border-radius: var(--radius-card); background: var(--placeholder); animation: pulse 1.4s ease-in-out infinite; }
+.skeleton span:first-child { width: min(320px, 60%); height: 36px; margin-block-end: var(--space-4); }
+
+/* Trend chart */
+.trend { position: relative; min-width: 0; }
+.trend svg { display: block; overflow: visible; }
+.trend text { font: var(--type-small); fill: var(--moss); }
+.trend .strong { fill: var(--ink); font-weight: var(--weight-medium); }
+.trend .label { paint-order: stroke; stroke: var(--surface-page); stroke-width: 5px; stroke-linejoin: round; }
+.trend path, .trend line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trend .base { stroke: var(--lichen); }
+.trend .plan { stroke: color-mix(in srgb, var(--lichen), var(--pebble) 50%); stroke-width: 1.5; }
+.trend .so-far { stroke: var(--progress); stroke-width: 2.5; }
+.trend .ahead { stroke: var(--progress); stroke-width: 2.5; stroke-dasharray: 1 5; }
+.trend .dot { fill: var(--progress); stroke: var(--surface-page); stroke-width: 2; }
+.trend .hatch path { stroke: var(--progress); stroke-opacity: .42; }
+.trend .hatch--ahead path { stroke-opacity: .28; }
+.trend--mini { width: 88px; }
+.trend--mini .plan { stroke: var(--lichen); }
+.trend--mini :is(.so-far, .ahead) { stroke-width: 2; }
+.trend--mini .ahead { stroke-dasharray: 1 4; }
+.trend--mini .dot { stroke: var(--paper); }
+.trend .pale { fill: var(--progress); fill-opacity: .1; }
+.trend .cross { stroke: var(--pebble); }
+.trend-tip { position: absolute; z-index: 2; inset-block-start: 8px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--ink); color: var(--paper); font: var(--type-small); white-space: nowrap; pointer-events: none; }
+.trend-row { row-gap: 2px; }
+.trend-row > .supporting { grid-column: 1; }
+.trend-row > .trend { justify-self: end; }
+.sentence + .trend { margin-block-start: var(--space-2); }
+.trend + .card { margin-block-start: var(--space-4); }
+
+/* Sheet: centred on desktop, from the bottom on phones. */
+.sheet { width: min(var(--sheet-width, 560px), calc(100% - var(--space-7))); max-height: calc(100dvh - var(--space-7)); margin: auto; padding: 0; border: var(--hairline) solid var(--lichen); border-radius: var(--radius-sheet); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-dialog); }
+.sheet--confirm { --sheet-width: 440px; }
+.sheet[open] { display: flex; flex-direction: column; overflow: hidden; }
 .sheet::backdrop { background: var(--scrim); }
-body:has(.sheet[open]) { overflow: hidden; }
+body:has(dialog:modal) { overflow: hidden; }
 .sheet-handle { display: none; }
-.sheet-head, .sheet-footer { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
-.sheet-head { border-block-end: var(--hairline) solid var(--divider); }
-.sheet-body { overflow: auto; padding: var(--space-4); }
-.sheet-footer { justify-content: flex-end; border-block-start: var(--hairline) solid var(--divider); }
+.sheet-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-block-end: var(--hairline) solid var(--divider); }
+.sheet-head h2 { padding-block-start: var(--space-2); overflow-wrap: anywhere; }
+.sheet-head .button { margin: 0; }
+.sheet-head .icon { width: 20px; height: 20px; stroke-width: 2; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--space-4); }
+.sheet-foot { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border-block-start: var(--hairline) solid var(--divider); }
+.sheet-foot .button--quiet { margin-block: 0; }
+
+/* A supporting panel, and the editor that takes its place. */
+.with-panel { display: grid; gap: var(--space-6); }
+.with-panel > * { min-width: 0; }
 @media (min-width: 768px) {
-  .trackers { border: 0; background: transparent; grid-template-columns: repeat(auto-fit, minmax(min(var(--tracker-min-width), 100%), 1fr)); gap: var(--space-4); }
-  .tracker, .tracker + .tracker { border: var(--card-border) solid var(--lichen); border-radius: var(--radius-card); }
+  .with-panel { gap: var(--space-7); }
+  .editor:modal { width: min(400px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; border-width: 0 0 0 1px; border-radius: 0; }
 }
 @media (min-width: 1180px) {
-  .gallery { grid-template-columns: minmax(0, 1fr) var(--panel-width-narrow); gap: var(--space-6); }
-  .secondary-column { border-inline-start: var(--hairline) solid var(--lichen); padding-inline-start: var(--space-6); }
+  .with-panel { grid-template-columns: minmax(0, 1fr) var(--panel-width-narrow); }
+  .panel { padding-inline-start: var(--space-6); border-inline-start: var(--hairline) solid var(--lichen); }
+  .panel:has(.editor[open]) > :not(.editor) { display: none; }
+  .editor[open]:not(:modal) { position: sticky; inset-block-start: var(--space-5); width: 100%; max-height: calc(100dvh - 8.5rem); margin: 0; border-radius: var(--radius-card); box-shadow: none; }
 }
+
+/* Overview: one column, then two from 1100px, then three from 1380px. */
+.overview, .areas { display: grid; gap: var(--space-6); align-items: start; }
+.overview > *, .areas > * { min-width: 0; }
+.lead { display: grid; gap: var(--space-3); }
+@media (min-width: 768px) {
+  .areas { gap: var(--space-7); }
+}
+@media (min-width: 1100px) {
+  .overview { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+  /* The next thing is today's stop, between the heading and the first date. */
+  .overview { grid-template-rows: auto auto 1fr; row-gap: 0; }
+  .coming { display: contents; }
+  .coming > .section-title { grid-area: 1 / 1; margin-block: calc((var(--heading-line) - var(--target)) / 2) var(--space-4); }
+  .coming > ul { grid-area: 3 / 1; }
+  .areas { grid-area: 1 / 2 / -1 / auto; }
+  .lead { grid-area: 2 / 1; position: relative; padding-inline-start: var(--space-5); padding-block-end: var(--space-3); }
+  .lead::before { content: ""; position: absolute; inset: 38px auto 0 4px; width: 2px; background: var(--lichen); }
+  .lead::after { content: ""; position: absolute; inset: 33px auto auto 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  .lead:has(.calm:not([hidden]))::before { inset-block-start: 12px; }
+  .lead:has(.calm:not([hidden]))::after { inset-block-start: 7px; }
+}
+@media (min-width: 1380px) {
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+}
+
+/* Gallery */
+.gallery { display: grid; gap: var(--space-6); }
+.gallery > * { min-width: 0; }
+.specimens { display: grid; gap: var(--space-7); }
+.specimens .section { scroll-margin-block-start: var(--space-5); }
+.stack { display: grid; gap: var(--space-4); justify-items: stretch; min-width: 0; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-5) var(--space-6); align-items: start; }
+.columns > * { min-width: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr)); gap: var(--space-4) var(--space-3); }
+.swatch { display: grid; font: var(--type-small); }
+.swatch::before { content: ""; height: 40px; margin-block-end: var(--space-1); border: var(--hairline) solid var(--lichen); border-radius: var(--radius-control); background: var(--swatch); }
+.swatch strong { font-weight: var(--weight-medium); }
+.swatch span { color: var(--moss); }
+.type-title { font: var(--type-title); }
+.type-heading { font: var(--type-heading); }
+.type-caption { font: var(--type-caption); }
+@media (min-width: 768px) {
+  .gallery { grid-template-columns: 220px minmax(0, 1fr); }
+  .local-nav { position: sticky; inset-block-start: var(--space-5); align-self: start; }
+}
+
 @media (max-width: 767px) {
-  main { margin-inline-start: 0; }
-  .page { padding: var(--space-5) max(16px, env(safe-area-inset-right)) calc(var(--nav-height) + var(--space-6) + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  .gallery, .primary-column, .secondary-column { gap: var(--space-6); }
-  .shell-nav { z-index: 1; inset: auto 0 0; width: auto; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom)); padding: var(--space-1) var(--space-2) env(safe-area-inset-bottom); }
-  .wordmark { display: none; }
-  .shell-nav ul { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .nav-item { flex-direction: column; justify-content: center; min-height: 48px; gap: 2px; padding: 2px 0; font: var(--type-small); font-weight: var(--weight-medium); }
-  .nav-item[aria-current] { background: transparent; }
-  .nav-icon { width: var(--tab-icon-width); max-width: 100%; height: var(--tab-icon-height); border-radius: var(--radius-control); }
-  .nav-item[aria-current] .nav-icon { background: var(--nav-selected); }
+  .page { padding: 0 max(var(--page-side-gutter), env(safe-area-inset-right)) calc(var(--nav-height) + var(--space-6) + env(safe-area-inset-bottom)) max(var(--page-side-gutter), env(safe-area-inset-left)); }
+
+  /* The title row stays; the date under it scrolls away. */
+  .page-header { display: contents; }
+  .title-row { position: sticky; z-index: 6; inset-block-start: 0; display: flex; align-items: center; gap: var(--space-3); min-height: 52px; margin-inline: calc(-1 * var(--page-side-gutter)); padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--page-side-gutter) 0; background: var(--surface-page); }
+  .title-row > :first-child { flex: 1; min-width: 0; }
+  .title-row .account { margin-inline-end: calc((var(--avatar) - var(--target)) / 2); }
+  .page-date { margin-block-start: calc(-1 * var(--space-6)); }
+  .header-actions { display: flex; }
+  .desktop-only { display: none; }
+  .title-row { order: -2; }
+  .back { grid-area: auto; order: -1; margin-block: calc((var(--small-line) - var(--target)) / 2 - var(--space-4)) calc((var(--small-line) - var(--target)) / 2 + var(--space-3)); }
+
+  .shell-nav { inset: auto 0 0; height: calc(var(--nav-height) + env(safe-area-inset-bottom)); padding: var(--space-1) var(--space-2) env(safe-area-inset-bottom); }
+  .nav-head, .nav-foot { display: none; }
+  .shell-nav ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+  .nav-item { flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; color: var(--nav-text-muted); font: var(--type-small); font-weight: var(--weight-medium); -webkit-tap-highlight-color: transparent; }
+  .nav-item[aria-current] { color: var(--nav-text-resting); }
   .nav-item:focus-visible { outline-offset: -2px; }
-  .sheet { inset: auto 0 0; margin: 0; width: 100%; max-width: 100%; max-height: 90dvh; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
+  .nav-icon { width: var(--tab-icon-width); height: var(--tab-icon-height); border-radius: var(--radius-control); }
+  .nav-item[aria-current] .nav-icon { background: var(--nav-selected); color: var(--nav-text); }
+  .nav-item > .count { display: none; }
+  .nav-icon .count { position: absolute; inset: -4px auto auto 32px; }
+
+  .tabs { position: sticky; z-index: 4; inset-block-start: calc(52px + env(safe-area-inset-top)); display: flex; justify-content: space-between; margin: calc(-1 * var(--space-3)) calc(-1 * var(--page-side-gutter)) calc(-1 * var(--space-4)); padding-inline: var(--page-side-gutter); border-block-end: var(--hairline) solid var(--lichen); background: var(--surface-page); }
+  .tab { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: var(--target); min-height: var(--target); padding: 0; border: 0; background: none; color: var(--moss); font: var(--type-small); font-weight: var(--weight-medium); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .tab > span { display: inline-flex; }
+  .tab .icon { width: 14px; height: 14px; }
+  .tab .status--attention { color: var(--status-attention); }
+  .tab .status--incomplete { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); font-weight: var(--weight-bold); }
+  .tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); }
+  .tab:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  /* The tab names the section, so its heading is for screen readers and its status leads. */
+  .areas:not(:has(> :not([hidden]))) { display: none; }
+  .overview [role="tabpanel"] .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .overview [role="tabpanel"] .section-head { min-height: 0; margin: 0; }
+  .overview [role="tabpanel"] .section-head .status { margin-inline-start: 0; }
+
+  .coming[role="tabpanel"] ul { margin-block-start: calc(-1 * var(--space-2)); }
+
+  .local-nav { display: none; }
+  .specimens { gap: var(--space-6); }
+  .panel { margin-inline: calc(-1 * var(--page-side-gutter)); padding: var(--space-4) var(--page-side-gutter) 0; border-block-start: var(--hairline) solid var(--lichen); }
+  .toast { inset: auto auto calc(var(--nav-height) + var(--space-3) + env(safe-area-inset-bottom)) 50%; width: max-content; max-width: calc(100vw - 2 * var(--space-4)); transform: translateX(-50%); }
+  .trend-row .trend { display: none; }
+  .trend-row > .supporting { grid-column: 1 / -1; }
+  .skeleton span:first-child { height: var(--target); }
+  .skeleton span:not(:first-child) { height: 56px; }
+
+  .sheet { inset: auto 0 0; width: 100%; max-width: 100%; max-height: 90dvh; margin: 0; border-width: 1px 0 0; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
+  .sheet[open] { animation: sheet-up .18s ease-out; }
   .sheet-handle { display: block; flex: none; width: 36px; height: 4px; margin: var(--space-2) auto 0; border-radius: var(--radius-pill); background: var(--lichen); }
-  .sheet-footer { padding-block-end: calc(var(--space-4) + env(safe-area-inset-bottom)); }
-  .sheet-footer .button--primary { flex: 1; }
+  .sheet-head { padding-block-start: var(--space-1); }
+  .sheet-foot { padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom)); }
+  .sheet-foot .button--primary { flex: 1 1 8rem; }
 }
-@media (min-width: 641px) and (max-width: 767px) {
-  .page { padding-inline: max(20px, env(safe-area-inset-left)); }
-}
+
+/* Motion: content rises in once when it shows. */
+.view:not(:has(.overview)), .overview > * { animation: rise var(--rise-time) var(--rise-ease) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes show { from { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .55; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script type="text/plain" id="onest-license">
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
@@ -333,172 +664,490 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
-  <symbol id="control" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--nav-surface)"/><circle cx="15" cy="17" r="2.5" fill="var(--nav-surface)"/></symbol>
-  <symbol id="palette-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></symbol>
-  <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
-  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5m0 3.5h.01"/></symbol>
-  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
-  <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-parts" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-foundations" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5m0 3.5h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
 </svg>
-<nav class="shell-nav" aria-label="Specimens">
-  <p class="wordmark">North</p>
+<a class="skip-link" href="#content">Skip to content</a>
+<nav class="shell-nav" aria-label="Main">
+  <div class="nav-head">
+    <p class="wordmark" aria-hidden="true">north.</p>
+    <button type="button" class="nav-toggle" aria-label="Expand sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+  </div>
   <ul>
-    <li><a class="nav-item" href="#patterns" aria-current="location"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span>Patterns</a></li>
-    <li><a class="nav-item" href="#controls"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#control"/></svg></span>Controls</a></li>
-    <li><a class="nav-item" href="#foundations"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#palette-icon"/></svg></span>Foundations</a></li>
+    <li><a class="nav-item" href="#overview" title="Overview"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg><span class="count" aria-hidden="true" data-count-phone>2</span></span><span class="nav-label">Overview<span class="visually-hidden">, 2 to do</span></span><span class="count" aria-hidden="true" data-count-wide>2</span></a></li>
+    <li><a class="nav-item" href="#components" title="Components"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-parts"/></svg></span><span class="nav-label">Components</span></a></li>
+    <li><a class="nav-item" href="#foundations" title="Foundations"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-foundations"/></svg></span><span class="nav-label">Foundations</span></a></li>
   </ul>
+  <div class="nav-foot"><button type="button" class="nav-item" title="Account" data-open="account-sheet"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span><span class="nav-label">Account</span></button></div>
 </nav>
-<main>
-  <div class="page">
-    <header class="page-header">
-      <h1>North Design System</h1>
-      <p>Light walls, painted joinery. All examples use fictional data.</p>
-    </header>
-    <div class="gallery">
-      <div class="primary-column">
-        <section class="section" id="patterns">
-          <div class="section-head">
-            <h2>Trackers</h2>
-            <span class="status"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg>On track</span>
-          </div>
-          <ul class="trackers">
-            <li class="row tracker card">
-              <h3>Workshop supplies</h3><span class="figure">£82.00 left</span>
-              <span class="track" style="--fill: 32%; --mark: 48%" role="img" aria-label="Progress 32%, reference marker 48%"></span>
-              <p class="supporting">£38.00 of £120.00 used</p>
-            </li>
-            <li class="row tracker card">
-              <h3>Day trips</h3><span class="figure">£145.00 left</span>
-              <span class="track" style="--fill: 19%; --mark: 48%" role="img" aria-label="Progress 19%, reference marker 48%"></span>
-              <p class="supporting">£35.00 of £180.00 used</p>
-            </li>
-          </ul>
-        </section>
-        <section class="section records">
-          <h2>Records</h2>
-          <div class="segmented" role="group" aria-label="Record detail">
-            <label><input type="radio" name="record-detail" value="detail" checked>With dates</label>
-            <label><input type="radio" name="record-detail" value="compact" id="compact">Compact</label>
-          </div>
-          <ul class="card">
-            <li class="row"><span><strong>Printmaking paper</strong><small class="supporting">9 November</small></span><span class="figure">£16.50</span></li>
-            <li class="row"><span><strong>Studio brushes</strong><small class="supporting">12 November</small></span><span class="figure">£21.50</span></li>
-            <li class="row"><span><strong>Garden admission</strong><small class="supporting">16 November</small></span><span class="figure">£35.00</span></li>
-          </ul>
-        </section>
-        <section class="section" id="foundations">
-          <h2>Palette</h2>
-          <ul class="swatches">
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--pale-pebble)" aria-hidden="true"></span><strong>Pale pebble</strong><span>#efeeeb</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--paper)" aria-hidden="true"></span><strong>Paper</strong><span>#fdfdfa</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--linen)" aria-hidden="true"></span><strong>Linen</strong><span>#e7e5de</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--lichen)" aria-hidden="true"></span><strong>Lichen</strong><span>#d0d0c7</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--pebble)" aria-hidden="true"></span><strong>Pebble</strong><span>#808179</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--moss)" aria-hidden="true"></span><strong>Moss</strong><span>#61655b</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--ink)" aria-hidden="true"></span><strong>Ink</strong><span>#1f241f</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--oak)" aria-hidden="true"></span><strong>Oak</strong><span>#7e5b3b</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--hedgerow)" aria-hidden="true"></span><strong>Hedgerow</strong><span>#1c3929</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--hedgerow-raised)" aria-hidden="true"></span><strong>Hedgerow raised</strong><span>#304c3c</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--hedgerow-muted)" aria-hidden="true"></span><strong>Hedgerow muted</strong><span>#b4c2b6</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--fern)" aria-hidden="true"></span><strong>Fern</strong><span>#376441</span></li>
-            <li class="swatch"><span class="swatch-color" style="--swatch: var(--ochre)" aria-hidden="true"></span><strong>Ochre</strong><span>#84652b</span></li>
-          </ul>
-        </section>
-        <section class="section type-specimens">
-          <h2>Typography</h2>
-          <div class="type-specimens">
-            <p>Heading · Onest 20 / 28</p>
-            <p>Body · Onest 16 / 24</p>
-            <p>Small · Onest 13 / 18</p>
-          </div>
-        </section>
+
+<main id="content" tabindex="-1">
+
+<!-- Overview -->
+<div class="page page--wide view" id="overview">
+  <header class="page-header">
+    <div class="title-row">
+      <h1 class="menu-anchor"><button type="button" class="title-button" aria-expanded="false" aria-controls="month-menu"><span id="month-name">November</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <span class="menu menu--start" id="month-menu" hidden><button type="button" aria-current="true">November</button><button type="button">October</button></span></h1>
+      <div class="header-actions">
+        <button type="button" class="button button--outline desktop-only" data-open="record-sheet"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add record</button>
+        <div class="menu-anchor"><button type="button" class="button button--outline button--icon" aria-label="More actions" aria-expanded="false" aria-controls="more-menu"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+          <div class="menu" id="more-menu" hidden><button type="button" class="phone-only" data-open="record-sheet">Add record</button><button type="button" data-say="Summary copied">Copy summary</button></div></div>
       </div>
-      <aside class="secondary-column" id="controls" aria-label="Controls and states">
-        <section class="section">
-          <h2>Controls</h2>
-          <div class="specimens">
-            <div class="actions">
-              <button type="button" class="button button--primary" id="open-sheet" aria-haspopup="dialog">Open sheet</button>
-              <button type="button" class="button button--outline" id="reset">Reset</button>
-            </div>
-            <div class="actions">
-              <button class="button button--primary" disabled>Unavailable</button>
-              <a class="button button--quiet" href="#foundations">View palette</a>
-            </div>
-            <div class="field">
-              <label for="example">Label</label>
-              <input id="example" autocomplete="off" value="Workshop supplies">
-            </div>
-            <div class="field">
-              <label for="error-example">Reference</label>
-              <input id="error-example" aria-invalid="true" aria-describedby="field-message" placeholder="For example, Studio" autocomplete="off">
-              <p class="field-error" id="field-message"><svg class="icon" aria-hidden="true"><use href="#alert"/></svg>Enter a reference.</p>
+      <button type="button" class="account" aria-label="Account" data-open="account-sheet"><span><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span></button>
+    </div>
+    <div class="page-date"><p class="today">Thursday 12 November</p><p class="basis"><span>Recorded to 8 November ·&nbsp;</span><a class="button button--quiet button--small" href="#records">6 records<svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></a></p></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Overview sections"></div>
+
+  <div class="overview">
+    <div class="lead" data-section="To do">
+      <div class="next-card"><h2>Order more printing paper</h2><p class="supporting">Studio · about a week of sheets left</p><button type="button" class="button button--primary" id="next-action">Mark as ordered</button></div>
+      <p class="calm row-name" tabindex="-1" hidden>Nothing else needs doing today.</p>
+      <ul class="tasks" id="tasks">
+        <li><a class="task" href="#records"><span class="row-text"><span class="task-title">Look over November’s records</span><span class="supporting">6 records · £142.00 spent</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><button type="button" class="task" data-open="confirm-sheet"><span class="row-text"><span class="task-title">Decide on the studio insurance</span><span class="supporting">Studio · renews 6 December</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></button></li>
+      </ul>
+    </div>
+    <div class="areas">
+      <section class="section" data-section="Studio" data-mark="attention" id="studio" aria-labelledby="studio-title">
+        <div class="section-head"><h2 class="section-title" id="studio-title">Studio</h2><span class="status status--attention"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Needs attention</span></div>
+        <ul class="card">
+          <li><a class="row tracker" href="#records"><span class="row-name">Printing</span><span class="figure">£9.00 left</span><span class="track track--paced" style="--fill: 15%; --mark: 63%" role="img" aria-label="£9.00 of £60.00 left, behind an even pace of £38.00"></span><span class="supporting">of £60.00 · 19 days left</span><span class="note">At this rate, about £20.00 over plan this month</span></a>
+            <button type="button" class="card-action" data-say="Moved £20.00 to Printing">Move £20.00 to Printing<svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></button></li>
+          <li><a class="row tracker" href="#records"><span class="row-name">Workshop supplies</span><span class="figure">£82.00 left</span><span class="track track--paced" style="--fill: 68%; --mark: 63%" role="img" aria-label="£82.00 of £120.00 left, ahead of an even pace of £76.00"></span><span class="supporting">of £120.00 · 19 days left</span></a></li>
+          <li><a class="row tracker" href="#records"><span class="row-name">Kiln hire</span><span class="status status--item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Covered</span><span class="supporting">£36.00 due 22 November</span></a></li>
+        </ul>
+      </section>
+      <section class="section" data-section="Outings" data-mark="incomplete" aria-labelledby="outings-title">
+        <div class="section-head"><h2 class="section-title" id="outings-title">Outings</h2><span class="status status--incomplete"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Not up to date</span></div>
+        <ul class="card">
+          <li><a class="row tracker" href="#records"><span class="row-name">Day trips</span><span class="figure">Up to £127.00 left</span><span class="track" style="--fill: 71%" role="img" aria-label="Up to £127.00 of £180.00 left"></span><span class="supporting">of £180.00</span></a></li>
+        </ul>
+        <p class="note">4 days of records aren’t in yet, so Day trips may have less.</p>
+      </section>
+    </div>
+    <section class="section coming" data-section="Coming up" aria-labelledby="coming-title">
+      <h2 class="section-title" id="coming-title">Coming up</h2>
+      <ul>
+        <li class="event"><strong>Paper delivery £48.00</strong><span class="supporting">Wednesday 18 November · Studio</span></li>
+        <li class="event"><strong>Kiln hire £36.00</strong><span class="supporting">Sunday 22 November · Studio</span></li>
+        <li class="event event--quiet"><strong>Open studio day</strong><span class="supporting">Friday 27 November</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<!-- Records -->
+<div class="page view" id="records" data-parent="overview">
+  <header class="page-header">
+    <a class="button button--quiet button--small back" href="#overview"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Overview</a>
+    <div class="title-row"><h1>Records</h1><button type="button" class="account" aria-label="Account" data-open="account-sheet"><span><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span></button></div>
+    <div class="page-date"><p class="today">Thursday 12 November</p><p class="basis">Recorded to 8 November</p></div>
+  </header>
+  <div class="with-panel">
+    <section class="section" aria-labelledby="record-title">
+      <div class="section-head"><h2 class="section-title" id="record-title">November</h2><span class="figure" id="record-total" role="status"></span></div>
+      <label class="control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search records</span><input type="search" id="search" placeholder="Search" autocomplete="off"></label>
+      <ul class="card records" id="record-list"></ul>
+      <div class="empty" id="no-match" hidden><h3>No records match</h3><p>Try a shorter word, or a group such as Studio.</p><button type="button" class="button button--outline" id="clear-search">Clear search</button></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Groups">
+      <div class="section">
+        <h2 class="quiet-heading">Where it went</h2>
+        <ul class="tracker-grid">
+          <li class="card"><div class="row tracker"><span class="row-name">Workshop supplies</span><span class="figure">£82.00 left</span><span class="track" style="--fill: 68%" role="img" aria-label="£82.00 of £120.00 left"></span><span class="supporting">of £120.00</span></div></li>
+          <li class="card"><div class="row tracker"><span class="row-name">Day trips</span><span class="figure">Up to £127.00 left</span><span class="track" style="--fill: 71%" role="img" aria-label="£127.00 of £180.00 left"></span><span class="supporting">of £180.00</span></div></li>
+        </ul>
+      </div>
+      <dialog class="sheet editor" id="record-sheet" aria-labelledby="record-sheet-title">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <div class="sheet-head"><h2 id="record-sheet-title">Edit record</h2><button type="button" class="button button--quiet button--icon" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <form class="sheet-body form" id="record-form" novalidate>
+          <div class="field"><label for="record-name">Name</label><span class="control"><input id="record-name" autocomplete="off" aria-describedby="record-error"></span><p class="field-error" id="record-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><span class="visually-hidden">Error: </span>Enter a name for the record.</span></p></div>
+          <div class="form-pair">
+            <div class="field"><label for="record-amount">Amount</label><span class="control control--amount"><span class="unit" aria-hidden="true">£</span><input id="record-amount" inputmode="decimal" autocomplete="off"></span></div>
+            <div class="field"><label for="record-group">Group</label><select class="control" id="record-group"><option>Supplies</option><option>Printing</option><option>Day trips</option></select></div>
+          </div>
+        </form>
+        <div class="sheet-foot"><button type="button" class="button button--quiet" data-close>Cancel</button><button type="submit" form="record-form" class="button button--primary">Save record</button></div>
+      </dialog>
+    </aside>
+  </div>
+</div>
+
+<!-- Components -->
+<div class="page view" id="components">
+  <header class="page-header">
+    <div class="title-row"><h1>Components</h1><button type="button" class="account" aria-label="Account" data-open="account-sheet"><span><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span></button></div>
+    <div class="page-date"><p class="today">North Design System</p><p class="basis">All examples use invented data</p></div>
+  </header>
+  <div class="gallery">
+    <nav class="local-nav" aria-label="Components"><ul>
+      <li><a href="#buttons" aria-current="location">Buttons</a></li><li><a href="#fields">Fields</a></li><li><a href="#choices">Choices</a></li><li><a href="#rows">Rows and groups</a></li><li><a href="#trend">Trend chart</a></li><li><a href="#status">Status</a></li><li><a href="#messages">Messages</a></li><li><a href="#empty">Empty and loading</a></li><li><a href="#sheets">Sheets</a></li>
+    </ul></nav>
+    <div class="specimens">
+      <section class="section" id="buttons" aria-labelledby="t-buttons">
+        <div class="section-head"><h2 class="section-title" id="t-buttons">Buttons</h2></div>
+        <div class="columns">
+          <div class="stack">
+            <div class="actions"><button type="button" class="button button--primary">Confirm</button><button type="button" class="button button--quiet">Not yet</button></div>
+            <div class="actions"><button type="button" class="button button--outline">Reset</button><button type="button" class="button button--outline button--small">Mark sent</button><button type="button" class="button button--outline button--icon" aria-label="Add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+            <div class="actions"><button type="button" class="button button--primary" disabled>Confirm</button><button type="button" class="button button--outline" disabled>Reset</button><button type="button" class="button button--quiet" disabled>Not yet</button></div>
+          </div>
+          <div class="actions--stacked"><button type="button" class="button button--primary">Confirm the order</button><button type="button" class="button button--quiet">Skip for now</button></div>
+        </div>
+      </section>
+      <section class="section" id="fields" aria-labelledby="t-fields">
+        <div class="section-head"><h2 class="section-title" id="t-fields">Fields</h2></div>
+        <div class="columns">
+          <div class="form">
+            <div class="field"><label for="f-name">Name</label><span class="control"><input id="f-name" autocomplete="off" value="Workshop supplies"></span></div>
+            <div class="form-pair">
+              <div class="field"><label for="f-amount">Amount</label><span class="control control--amount"><span class="unit" aria-hidden="true">£</span><input id="f-amount" inputmode="decimal" autocomplete="off" value="120.00"></span></div>
+              <div class="field"><label for="f-every">Every</label><select class="control" id="f-every"><option>Month</option><option>Year</option></select></div>
             </div>
           </div>
-        </section>
-        <section class="section">
-          <h2>Assessment states</h2>
+          <div class="form">
+            <div class="field"><label for="f-reference">Reference</label><span class="control"><input id="f-reference" autocomplete="off" aria-invalid="true" aria-describedby="f-error"></span><p class="field-error" id="f-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><span class="visually-hidden">Error: </span>Enter a reference, such as Studio.</span></p></div>
+            <label class="control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Find an item</span><input type="search" placeholder="Find an item" autocomplete="off"></label>
+            <label class="check"><input type="checkbox" checked>Tell me before it renews</label>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="choices" aria-labelledby="t-choices">
+        <div class="section-head"><h2 class="section-title" id="t-choices">Choices</h2></div>
+        <div class="columns">
+          <fieldset class="segmented"><legend class="visually-hidden">Split the cost</legend><label><input type="radio" name="split" checked>By amount</label><label><input type="radio" name="split">By item</label></fieldset>
+          <fieldset class="choices"><legend>Place it in</legend><label class="choice"><input type="radio" name="place" checked><span>Supplies</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></label><label class="choice"><input type="radio" name="place"><span>Printing</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></label><label class="choice"><input type="radio" name="place"><span>Day trips</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></label></fieldset>
+        </div>
+      </section>
+      <section class="section" id="rows" aria-labelledby="t-rows">
+        <div class="section-head"><h2 class="section-title" id="t-rows">Rows and groups</h2><span class="figure figure--column">£196.50 a month</span></div>
+        <div class="columns">
           <ul class="card">
-            <li class="row"><span class="status"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg>On track</span></li>
-            <li class="row"><span class="status status--attention"><svg class="icon" aria-hidden="true"><use href="#alert"/></svg>Needs attention</span></li>
-            <li class="row"><span class="status status--neutral"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Awaiting an update</span></li>
+            <li><a class="row" href="#overview"><span class="row-text"><span class="row-name">Studio</span><span class="supporting">3 trackers · 1 needs attention</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+            <li><a class="row" href="#overview"><span class="row-text"><span class="row-name">Outings</span><span class="supporting">1 tracker</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg></a></li>
           </ul>
-        </section>
-      </aside>
+          <div class="card">
+            <details class="group" open><summary><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg><span>Supplies <span class="supporting">2</span></span><span class="figure figure--column">£136.50</span></summary><ul><li class="row"><span>Printmaking paper</span><span class="figure figure--column">£96.00</span></li><li class="row"><span>Studio brushes</span><span class="figure figure--column">£40.50</span></li></ul></details>
+            <details class="group"><summary><svg class="icon chevron" aria-hidden="true"><use href="#i-right"/></svg><span>Outings <span class="supporting">1</span></span><span class="figure figure--column">£60.00</span></summary><ul><li class="row"><span>Garden membership</span><span class="figure figure--column">£60.00</span></li></ul></details>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="trend" aria-labelledby="t-trend">
+        <div class="section-head"><h2 class="section-title" id="t-trend">Trend chart</h2><span class="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>On track</span></div>
+        <p class="sentence">£89.00 so far, heading for about £150 of the £180 plan.</p>
+        <div class="trend" data-trend='{"days":30,"plan":180,"estimate":150,"values":[0,0,0,20,20,51,51,72.5,89]}' data-day="8 November" data-label="November: £89.00 so far, heading for about £150, plan £180"></div>
+        <ul class="card">
+          <li class="row trend-row"><span class="row-name">Workshop supplies</span><span class="figure figure--column">£38.00 <span class="muted">of £120.00</span></span><span class="supporting">Heading for about £70</span><span class="trend trend--mini" data-trend='{"days":30,"plan":120,"estimate":70,"values":[0,0,0,0,0,0,0,21.5,38]}'></span></li>
+          <li class="row trend-row"><span class="row-name">Printing</span><span class="figure figure--column">£51.00 <span class="muted">of £60.00</span></span><span class="supporting">Heading for about £80, £20 over</span><span class="trend trend--mini" data-trend='{"days":30,"plan":60,"estimate":80,"values":[0,0,0,20,20,51,51,51,51]}'></span></li>
+        </ul>
+      </section>
+      <section class="section" id="status" aria-labelledby="t-status">
+        <div class="section-head"><h2 class="section-title" id="t-status">Status</h2></div>
+        <ul class="card">
+          <li class="row"><span class="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>On track</span></li>
+          <li class="row"><span class="status status--attention"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Needs attention</span></li>
+          <li class="row"><span class="status status--incomplete"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Not up to date</span></li>
+          <li class="row"><span class="row-name">Kiln hire</span><span class="status status--item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Covered</span></li>
+        </ul>
+      </section>
+      <section class="section" id="messages" aria-labelledby="t-messages">
+        <div class="section-head"><h2 class="section-title" id="t-messages">Messages</h2></div>
+        <div class="stack">
+          <div class="notice notice--critical"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p>Your changes aren’t saved. Check your connection, then try again.</p><div class="actions"><button type="button" class="button button--outline" data-say="Changes saved">Try again</button><button type="button" class="button button--quiet">Details</button></div></div>
+          <div class="notice notice--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p>2 rows couldn’t be read, so they were left out.</p></div>
+          <div class="notice"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><p>Records are read overnight.</p></div>
+          <div class="actions"><button type="button" class="button button--outline" data-say="Record placed" data-undo>Show a toast</button></div>
+        </div>
+      </section>
+      <section class="section" id="empty" aria-labelledby="t-empty">
+        <div class="section-head"><h2 class="section-title" id="t-empty">Empty and loading</h2></div>
+        <div class="columns">
+          <div class="empty"><h3>No records yet</h3><p>Add the first one to see where the month is heading.</p><button type="button" class="button button--outline" data-open="record-sheet">Add record</button></div>
+          <div class="skeleton" role="status" aria-label="Loading"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </section>
+      <section class="section" id="sheets" aria-labelledby="t-sheets">
+        <div class="section-head"><h2 class="section-title" id="t-sheets">Sheets</h2></div>
+        <div class="actions"><button type="button" class="button button--outline" data-open="detail-sheet">Open a sheet</button><button type="button" class="button button--outline" data-open="record-sheet">Open the editor</button><button type="button" class="button button--outline" data-open="confirm-sheet">Ask to confirm</button></div>
+      </section>
     </div>
   </div>
-</main>
-<dialog class="sheet" id="example-sheet" aria-labelledby="sheet-title" aria-describedby="sheet-description">
-  <span class="sheet-handle" aria-hidden="true"></span>
-  <div class="sheet-head">
-    <h2 id="sheet-title">Workshop supplies</h2>
-    <form method="dialog"><button class="button button--quiet button--icon" aria-label="Close sheet" autofocus><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button></form>
+</div>
+
+<!-- Foundations -->
+<div class="page view" id="foundations">
+  <header class="page-header">
+    <div class="title-row"><h1>Foundations</h1><button type="button" class="account" aria-label="Account" data-open="account-sheet"><span><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span></button></div>
+    <div class="page-date"><p class="today">North Design System</p><p class="basis">Light walls, painted joinery</p></div>
+  </header>
+  <div class="specimens">
+    <section class="section" aria-labelledby="t-palette"><div class="section-head"><h2 class="section-title" id="t-palette">Palette</h2></div><ul class="swatches"><li class="swatch" style="--swatch: var(--pale-pebble)"><strong>Pale pebble</strong><span>#efeeeb</span></li><li class="swatch" style="--swatch: var(--paper)"><strong>Paper</strong><span>#fdfdfa</span></li><li class="swatch" style="--swatch: var(--linen)"><strong>Linen</strong><span>#e7e5de</span></li><li class="swatch" style="--swatch: var(--lichen)"><strong>Lichen</strong><span>#d0d0c7</span></li><li class="swatch" style="--swatch: var(--pebble)"><strong>Pebble</strong><span>#808179</span></li><li class="swatch" style="--swatch: var(--moss)"><strong>Moss</strong><span>#61655b</span></li><li class="swatch" style="--swatch: var(--ink)"><strong>Ink</strong><span>#1f241f</span></li><li class="swatch" style="--swatch: var(--oak)"><strong>Oak</strong><span>#7e5b3b</span></li><li class="swatch" style="--swatch: var(--hedgerow)"><strong>Hedgerow</strong><span>#1c3929</span></li><li class="swatch" style="--swatch: var(--hedgerow-raised)"><strong>Hedgerow raised</strong><span>#304c3c</span></li><li class="swatch" style="--swatch: var(--hedgerow-muted)"><strong>Hedgerow muted</strong><span>#b4c2b6</span></li><li class="swatch" style="--swatch: var(--fern)"><strong>Fern</strong><span>#376441</span></li><li class="swatch" style="--swatch: var(--ochre)"><strong>Ochre</strong><span>#84652b</span></li></ul></section>
+    <section class="section" aria-labelledby="t-messagecolours"><div class="section-head"><h2 class="section-title" id="t-messagecolours">Notices, loading and the rail’s dot</h2></div><ul class="swatches"><li class="swatch" style="--swatch: var(--warning)"><strong>Warning</strong><span>#8a5a14</span></li><li class="swatch" style="--swatch: var(--warning-surface)"><strong>Warning surface</strong><span>#fff3db</span></li><li class="swatch" style="--swatch: var(--critical)"><strong>Critical</strong><span>#a54232</span></li><li class="swatch" style="--swatch: var(--critical-surface)"><strong>Critical surface</strong><span>#fbf0ed</span></li><li class="swatch" style="--swatch: var(--placeholder)"><strong>Placeholder</strong><span>#f5f7f2</span></li><li class="swatch" style="--swatch: var(--nav-dot)"><strong>Nav dot</strong><span>#bc653d</span></li></ul></section>
+    <section class="section" aria-labelledby="t-type"><div class="section-head"><h2 class="section-title" id="t-type">Typography</h2></div><div class="stack">
+      <p class="type-title">Title · 28 / 35, 700</p><p class="type-heading">Heading · 20 / 28, 700</p><p>Body · 16 / 24, 400 <strong class="row-name">or 600</strong></p><p class="note">Small · 13 / 18, 400 <strong class="row-name">or 600</strong></p><p class="type-caption">Caption · 12 / 16, 600</p></div></section>
   </div>
-  <div class="sheet-body"><p id="sheet-description">Use a sheet for details that need space and focus.</p></div>
-  <form method="dialog" class="sheet-footer">
-    <button class="button button--quiet" value="cancel">Cancel</button>
-    <button class="button button--primary" value="done">Done</button>
-  </form>
+</div>
+</main>
+
+<dialog class="sheet" id="detail-sheet" aria-labelledby="detail-title">
+  <span class="sheet-handle" aria-hidden="true"></span>
+  <div class="sheet-head"><h2 id="detail-title">Workshop supplies</h2><button type="button" class="button button--quiet button--icon" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body form"><h3 class="type-heading">£82.00 left</h3><p>Heading for about £70, with 19 days left.</p><ul class="lines"><li><span>Planned this month</span><span class="figure figure--column">£120.00</span></li><li><span>Used</span><span class="figure figure--column">−£38.00</span></li></ul></div>
 </dialog>
+<dialog class="sheet sheet--confirm" id="confirm-sheet" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <span class="sheet-handle" aria-hidden="true"></span>
+  <div class="sheet-head"><h2 id="confirm-title">Remove studio insurance?</h2><button type="button" class="button button--quiet button--icon" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body"><p id="confirm-text">The plan drops by £14.00 a month from December.</p></div>
+  <div class="sheet-foot"><button type="button" class="button button--quiet" data-close autofocus>Keep item</button><button type="button" class="button button--primary" data-close data-say="Studio insurance removed" data-undo>Remove item</button></div>
+</dialog>
+<dialog class="sheet sheet--confirm" id="account-sheet" aria-labelledby="account-title">
+  <span class="sheet-handle" aria-hidden="true"></span>
+  <div class="sheet-head"><h2 id="account-title">Account</h2><button type="button" class="button button--quiet button--icon" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body"><p>Account and settings open from here.</p></div>
+</dialog>
+<div class="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
 <script>
-const sheet = document.querySelector('#example-sheet');
-const opener = document.querySelector('#open-sheet');
-const sample = document.querySelector('#example');
-const reference = document.querySelector('#error-example');
-const fieldMessage = document.querySelector('#field-message');
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const phone = matchMedia('(max-width: 767px)');
+const besidePanel = matchMedia('(min-width: 1180px)');
 
-function updateFieldExample() {
-  const empty = !reference.value.trim();
-  reference.setAttribute('aria-invalid', String(empty));
-  fieldMessage.hidden = !empty;
+/* Sidebar: expanded from 1280px, until someone chooses. */
+const toggle = $('.nav-toggle');
+const wide = matchMedia('(min-width: 1280px)');
+let chosenNav;
+function drawNav() {
+  const open = chosenNav ?? wide.matches;
+  document.documentElement.classList.toggle('nav-wide', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Collapse sidebar' : 'Expand sidebar');
 }
+toggle.addEventListener('click', () => { chosenNav = !(chosenNav ?? wide.matches); drawNav(); });
+wide.addEventListener('change', drawNav);
+drawNav();
 
-reference.addEventListener('input', updateFieldExample);
+/* Toast: 2.5 seconds, or 8 with an action. It waits while someone is on it. */
+const toast = $('.toast'), toastText = $('span', toast), toastUndo = $('button', toast);
+let toastTimer, undo;
+function say(text, onUndo) {
+  clearTimeout(toastTimer);
+  toastText.textContent = text; undo = onUndo; toastUndo.hidden = !onUndo;
+  toastTimer = setTimeout(hush, onUndo ? 8000 : 2500);
+}
+function hush() { toastText.textContent = ''; toastUndo.hidden = true; }
+toastUndo.addEventListener('click', () => { undo?.(); hush(); });
+for (const type of ['pointerenter', 'focusin']) toast.addEventListener(type, () => clearTimeout(toastTimer));
+for (const type of ['pointerleave', 'focusout']) toast.addEventListener(type, () => { if (!toastUndo.hidden) toastTimer = setTimeout(hush, 2500); });
 
-opener.addEventListener('click', () => sheet.showModal());
-sheet.addEventListener('close', () => opener.focus());
-
-document.querySelector('#reset').addEventListener('click', () => {
-  sample.value = sample.defaultValue;
-  reference.value = reference.defaultValue;
-  updateFieldExample();
-  document.querySelector('[name="record-detail"][value="detail"]').checked = true;
-});
-
-const links = document.querySelectorAll('.nav-item');
-function markDestination() {
-  const current = window.location.hash || '#patterns';
-  links.forEach(link => {
-    if (link.getAttribute('href') === current) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
+/* Menus */
+function closeMenus(except) {
+  $$('.menu:not([hidden])').forEach(menu => {
+    if (menu === except) return;
+    menu.hidden = true;
+    $(`[aria-controls="${menu.id}"]`).setAttribute('aria-expanded', 'false');
   });
 }
-window.addEventListener('hashchange', markDestination);
-markDestination();
+document.addEventListener('click', event => {
+  const opener = event.target.closest('[aria-controls$="-menu"]');
+  const menu = opener && document.getElementById(opener.getAttribute('aria-controls'));
+  closeMenus(menu);
+  if (menu) { menu.hidden = !menu.hidden; opener.setAttribute('aria-expanded', !menu.hidden); }
+});
+$('#month-menu').addEventListener('click', event => {
+  const month = event.target.closest('button');
+  $$('#month-menu button').forEach(button => button.removeAttribute('aria-current'));
+  month.setAttribute('aria-current', 'true');
+  $('#month-name').textContent = month.textContent;
+  $('.title-button').focus();
+});
+
+/* Sheets: modal, except the editor, which sits in the side panel where the page has one. */
+const editor = $('#record-sheet');
+const openers = new Map();
+function openSheet(sheet, opener) {
+  openers.set(sheet, opener);
+  const inPanel = sheet === editor && besidePanel.matches && !$('#records').hidden;
+  if (sheet.open) return;
+  if (sheet === editor) (inPanel || !$('#records').hidden ? $('#panel') : document.body).append(editor);
+  if (inPanel) sheet.show(); else sheet.showModal();
+}
+$$('dialog').forEach(sheet => sheet.addEventListener('close', () => {
+  const opener = openers.get(sheet);
+  if (opener?.checkVisibility()) opener.focus();
+}));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const menu = $('.menu:not([hidden])');
+  if (menu) { const opener = $(`[aria-controls="${menu.id}"]`); closeMenus(); opener.focus(); }
+  else if (editor.open && !editor.matches(':modal')) editor.close();
+});
+document.addEventListener('click', event => {
+  const control = event.target.closest('button');
+  if (!control) return;
+  if (control.dataset.open) {
+    if (control.dataset.open === 'record-sheet') editRecord();
+    const menu = control.closest('.menu');
+    openSheet(document.getElementById(control.dataset.open), menu ? $(`[aria-controls="${menu.id}"]`) : control);
+  }
+  if ('close' in control.dataset) control.closest('dialog').close();
+  if (control.dataset.say) say(control.dataset.say, 'undo' in control.dataset ? () => {} : undefined);
+});
+
+/* The next thing, confirmed where it was done. */
+$('#next-action').addEventListener('click', () => {
+  const swap = done => { $('.next-card').hidden = done; $('.calm').hidden = !done; };
+  swap(true); $('.calm').focus();
+  say('Marked as ordered', () => { swap(false); $('#next-action').focus(); });
+});
+
+/* Records */
+const records = [
+  ['Printmaking paper', '8 November', 'Supplies', 16.5], ['Studio brushes', '7 November', 'Supplies', 21.5],
+  ['Garden admission', '6 November', 'Day trips', 35], ['Screen printing ink', '5 November', 'Printing', 31],
+  ['Drying rack clips', '3 November', 'Printing', 20], ['Coastal railway tickets', '2 November', 'Day trips', 18],
+];
+const money = value => `£${value.toFixed(2)}`;
+const list = $('#record-list'), search = $('#search');
+let editing;
+function drawRecords() {
+  const words = search.value.trim().toLowerCase();
+  const shown = records.filter(record => record.slice(0, 3).join(' ').toLowerCase().includes(words));
+  list.replaceChildren(...shown.map(record => {
+    const item = document.createElement('li'), row = document.createElement('button');
+    row.type = 'button'; row.className = 'row record';
+    [['row-name', record[0]], ['supporting', record[1]], ['', record[2]], ['figure figure--column', money(record[3])]].forEach(([name, text]) => {
+      const cell = document.createElement('span'); cell.className = name; cell.textContent = text; row.append(cell);
+    });
+    row.addEventListener('click', () => { editRecord(record); openSheet(editor, row); });
+    item.append(row); return item;
+  }));
+  list.hidden = !shown.length; $('#no-match').hidden = !!shown.length;
+  const total = money(shown.reduce((sum, record) => sum + record[3], 0));
+  $('#record-total').textContent = words ? `${shown.length} ${shown.length === 1 ? 'record' : 'records'} · ${total}` : `${total} spent`;
+}
+search.addEventListener('input', drawRecords);
+$('#clear-search').addEventListener('click', () => { search.value = ''; drawRecords(); search.focus(); });
+const nameField = $('#record-name'), nameError = $('#record-error');
+function showNameError(show) { nameError.hidden = !show; nameField.setAttribute('aria-invalid', show); }
+function editRecord(record) {
+  editing = record; showNameError(false);
+  $('#record-sheet-title').textContent = record ? 'Edit record' : 'Add record';
+  nameField.value = record?.[0] ?? ''; $('#record-amount').value = record ? record[3].toFixed(2) : ''; $('#record-group').value = record?.[2] ?? 'Supplies';
+}
+nameField.addEventListener('input', () => { if (nameField.value.trim()) showNameError(false); });
+$('#record-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!nameField.value.trim()) { showNameError(true); nameField.focus(); return; }
+  const before = records.map(record => [...record]);
+  const next = [nameField.value.trim(), editing?.[1] ?? '8 November', $('#record-group').value, Number($('#record-amount').value) || 0];
+  if (editing) records[records.indexOf(editing)] = next; else records.unshift(next);
+  drawRecords(); editor.close();
+  say('Record saved', () => { records.splice(0, records.length, ...before); drawRecords(); });
+});
+drawRecords();
+
+/* Section tabs: one section at a time on phones. */
+const tablist = $('.tabs'), sections = $$('.overview [data-section]');
+const marks = { attention: ['i-alert', 'Needs attention'], incomplete: ['i-clock', 'Not up to date'] };
+const tabs = sections.map((section, index) => {
+  const tab = document.createElement('button'), mark = marks[section.dataset.mark];
+  tab.type = 'button'; tab.className = 'tab'; tab.id = `tab-${index}`;
+  section.id ||= `section-${index}`;
+  tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', section.id);
+  tab.textContent = section.dataset.section;
+  if (mark) tab.insertAdjacentHTML('beforeend', `<span class="status--${section.dataset.mark}"><svg class="icon" aria-hidden="true"><use href="#${mark[0]}"/></svg><span class="visually-hidden">, ${mark[1]}</span></span>`);
+  tab.addEventListener('click', () => { shownTab = index; drawTabs(); });
+  tablist.append(tab); return tab;
+});
+let shownTab = 0;
+function drawTabs() {
+  sections.forEach((section, index) => {
+    section.hidden = phone.matches && index !== shownTab;
+    if (phone.matches) { section.setAttribute('role', 'tabpanel'); section.setAttribute('aria-labelledby', `tab-${index}`); }
+    else { section.removeAttribute('role'); if (section.matches('section')) section.setAttribute('aria-labelledby', $('h2', section).id); else section.removeAttribute('aria-labelledby'); }
+    tabs[index].setAttribute('aria-selected', index === shownTab); tabs[index].tabIndex = index === shownTab ? 0 : -1;
+  });
+  /* To-dos are gathered on phones, and sit under their section with more room. */
+  if (phone.matches) $('.lead').append($('#tasks')); else $('#studio').append($('#tasks'));
+}
+tablist.addEventListener('keydown', event => {
+  const to = { ArrowRight: (shownTab + 1) % tabs.length, ArrowLeft: (shownTab - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+  if (to === undefined) return;
+  event.preventDefault(); shownTab = to; drawTabs(); tabs[to].focus();
+});
+phone.addEventListener('change', drawTabs);
+drawTabs();
+
+/* Trend charts are drawn at their measured width, so their text stays 13px. */
+let chartCount = 0;
+function drawTrend(box) {
+  const { days, plan, estimate, values } = JSON.parse(box.dataset.trend);
+  const mini = box.classList.contains('trend--mini'), id = `hatch-${chartCount++}`;
+  const width = mini ? 88 : box.clientWidth, height = mini ? 36 : Math.min(260, Math.max(190, width * .42));
+  if (!width) return;
+  const top = mini ? 3 : 14, bottom = mini ? 3 : 26, left = mini ? 2 : 1, plotWidth = width - left - (mini ? 4 : 1), plotHeight = height - top - bottom;
+  const max = Math.max(plan, estimate, ...values) * 1.06, last = values.length - 1;
+  const x = day => left + day / days * plotWidth, y = value => top + plotHeight * (1 - value / max);
+  const soFar = values.map((value, day) => `${day ? 'L' : 'M'}${x(day)} ${y(value)}`).join('');
+  const ahead = `M${x(last)} ${y(values[last])}L${x(days)} ${y(estimate)}`;
+  const under = (path, from, to) => `${path}L${x(to)} ${y(0)}L${x(from)} ${y(0)}Z`;
+  const hatch = (name, gap) => `<pattern id="${id}${name}" class="hatch hatch--${name}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 ${gap}L${gap} 0M${gap - 1} ${gap + 1}L${gap + 1} ${gap - 1}"/></pattern>`;
+  box.innerHTML = `<svg width="${width}" height="${height}" ${mini ? 'aria-hidden="true"' : `role="img" aria-label="${box.dataset.label}"`}>
+    ${mini ? `<path class="pale" style="fill: var(--progress); stroke: none" d="${under(soFar, 0, last)}"/>` : `<defs>${hatch('now', 5)}${hatch('ahead', 11)}</defs><path style="fill: url(#${id}ahead)" d="${under(ahead, last, days)}"/><path style="fill: url(#${id}now)" d="${under(soFar, 0, last)}"/>`}
+    <line class="base" x1="${left}" x2="${left + plotWidth}" y1="${y(0)}" y2="${y(0)}"/><line class="plan" x1="${left}" x2="${left + plotWidth}" y1="${y(plan)}" y2="${y(plan)}"/>
+    <path class="ahead" d="${ahead}"/><path class="so-far" d="${soFar}"/><circle class="dot" cx="${x(last)}" cy="${y(values[last])}" r="${mini ? 3 : 4.5}"/>
+    ${mini ? '' : `<text class="label" x="${left + 2}" y="${y(plan) - 6.5}">plan £${plan}</text><text class="label strong" text-anchor="end" x="${left + plotWidth - 4}" y="${y(estimate) - 6.5}">about £${estimate}</text><text class="strong" text-anchor="middle" x="${x(last)}" y="${height - 6}">${box.dataset.day}</text><line class="cross" y1="${top}" y2="${top + plotHeight}" visibility="hidden"/>`}</svg>`;
+  if (mini) return;
+  const tip = document.createElement('div'), cross = $('.cross', box);
+  tip.className = 'trend-tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); box.append(tip);
+  box.onpointermove = event => {
+    if (event.pointerType === 'touch') return;
+    const day = Math.max(1, Math.min(days, Math.round((event.clientX - box.getBoundingClientRect().left - left) / plotWidth * days)));
+    const value = day <= last ? `${money(values[day])} spent` : `heading for about £${Math.round(values[last] + (estimate - values[last]) * (day - last) / (days - last))}`;
+    tip.innerHTML = `<strong>${day} November</strong><br>${value}`; tip.hidden = false;
+    tip.style.left = `${x(day) + 12 + tip.offsetWidth > width ? x(day) - 12 - tip.offsetWidth : x(day) + 12}px`;
+    cross.setAttribute('x1', x(day)); cross.setAttribute('x2', x(day)); cross.setAttribute('visibility', 'visible');
+  };
+  box.onpointerleave = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
+}
+const charts = $$('[data-trend]');
+function drawCharts() { charts.forEach(drawTrend); }
+addEventListener('resize', drawCharts);
+
+/* Views: each navigation link shows one. A link to a component opens the page it is on. */
+const views = $$('.view');
+function show(moveFocus) {
+  const id = location.hash.slice(1) || 'overview';
+  if (id === 'content') return;
+  const target = document.getElementById(id) ?? views[0], view = target.closest('.view') ?? views[0];
+  if (editor.open && !editor.matches(':modal')) editor.close();
+  views.forEach(other => { other.hidden = other !== view; });
+  $$('ul .nav-item').forEach(link => { if (link.hash === `#${view.dataset.parent ?? view.id}`) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+  if (view.id === 'components') { drawCharts(); $$('.local-nav a').forEach((link, index) => { if (link.hash === `#${id}` || (id === 'components' && !index)) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); }); }
+  if (target === view) scrollTo(0, 0); else target.scrollIntoView();
+  if (moveFocus && target === view) $('#content').focus({ preventScroll: true });
+}
+addEventListener('hashchange', () => show(true));
+show();
+addEventListener('load', () => show());
+document.fonts.ready.then(drawCharts);
 </script>
 </body>
 </html>
